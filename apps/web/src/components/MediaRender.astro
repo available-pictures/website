@@ -1,0 +1,22 @@
+---
+interface Props {
+  mobile?: boolean
+  desktop?: boolean
+}
+
+const { mobile, desktop } = Astro.props
+
+const userAgent = Astro.request.headers.get("user-agent") ?? ""
+
+const isMobile =
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(
+    userAgent,
+  )
+
+const shouldRender =
+  (mobile && isMobile) ||
+  (desktop && !isMobile) ||
+  (!mobile && !desktop)
+---
+
+{shouldRender && <slot />}

@@ -1,0 +1,3 @@
+{
+  "extends": "@available-pictures/typescript-plugin-config/tsconfig.json"
+}
