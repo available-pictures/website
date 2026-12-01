@@ -123,7 +123,11 @@ describe("useTranslationFactory", () => {
 
     t("title");
 
-    expect(i18n.t).toHaveBeenCalledWith("title", { lng: "fr", ns: ["common", "footer"] });
+    expect(i18n.t).toHaveBeenCalledWith("title", {
+      defaultValue: "title",
+      lng: "fr",
+      ns: ["common", "footer"],
+    });
   });
 
   it("defaults to no namespaces", () => {
@@ -132,7 +136,7 @@ describe("useTranslationFactory", () => {
 
     t("title");
 
-    expect(i18n.t).toHaveBeenCalledWith("title", { lng: "en", ns: [] });
+    expect(i18n.t).toHaveBeenCalledWith("title", { defaultValue: "title", lng: "en", ns: [] });
   });
 
   it("merges the call options over the bound backend options", () => {
@@ -141,7 +145,12 @@ describe("useTranslationFactory", () => {
 
     t("title", { count: 2 });
 
-    expect(i18n.t).toHaveBeenCalledWith("title", { lng: "fr", ns: ["common"], count: 2 });
+    expect(i18n.t).toHaveBeenCalledWith("title", {
+      defaultValue: "title",
+      lng: "fr",
+      ns: ["common"],
+      count: 2,
+    });
   });
 
   it("lets a call option override the bound language", () => {
@@ -150,7 +159,24 @@ describe("useTranslationFactory", () => {
 
     t("title", { lng: "en" });
 
-    expect(i18n.t).toHaveBeenCalledWith("title", { lng: "en", ns: ["common"] });
+    expect(i18n.t).toHaveBeenCalledWith("title", {
+      defaultValue: "title",
+      lng: "en",
+      ns: ["common"],
+    });
+  });
+
+  it("lets a call option override the default translation", () => {
+    const i18n = createI18n();
+    const { t } = useTranslationFactory(i18n)("fr", ["common"]);
+
+    t("title", { defaultValue: "Missing title" });
+
+    expect(i18n.t).toHaveBeenCalledWith("title", {
+      defaultValue: "Missing title",
+      lng: "fr",
+      ns: ["common"],
+    });
   });
 
   it("keeps the result of i18next", () => {
