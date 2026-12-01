@@ -60,8 +60,9 @@ jobs:
 
       - name: Install dependencies
         # https://github.com/npm/cli/issues/4828
-        run: rm -rf node_modules package-lock.json
-        run: npm install
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
         env:
           NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/npmrc
 
