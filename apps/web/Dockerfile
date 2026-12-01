@@ -6,7 +6,7 @@ FROM node:${NODE_VERSION} AS build
 
 WORKDIR /workspace
 
-RUN npm install --global npm@">=12.0.0"
+RUN npm install --global 'npm@^12.0.0'
 
 COPY . .
 
