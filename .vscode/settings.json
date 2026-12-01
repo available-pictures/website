@@ -1,0 +1,8 @@
+{
+  "i18n-ally.localesPaths": ["apps/web/src/shared/locales", "apps/web/config/locales"],
+  "i18n-ally.sourceLanguage": "en",
+  "i18n-ally.enabledFrameworks": ["custom", "i18next", "react-i18next"],
+  "tailwindCSS.experimental.configFile": "node_modules/@available-pictures/shadcn/dist/styles/tailwind.css",
+  "i18n-ally.keystyle": "nested",
+  "typescript.tsdk": "node_modules/typescript/lib"
+}

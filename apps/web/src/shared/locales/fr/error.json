@@ -1,0 +1,8 @@
+{
+  "404": "Cette page ne semble pas exister",
+  "500": "Une erreur inattendue s’est produite",
+  "503": "Service temporairement indisponible",
+  "return": "Retourner à la page d’accueil",
+  "details": "Voir les détails",
+  "title": "Erreur"
+}

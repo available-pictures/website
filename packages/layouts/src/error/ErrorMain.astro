@@ -1,0 +1,19 @@
+---
+import { Badge } from "@available-pictures/ui/badge";
+import { CircleX } from "lucide-react";
+---
+
+<main>
+  <section class="border-grid w-lg max-w-svw px-4 pb-8 md:pb-0">
+    <div class="container m-auto my-8 flex flex-col items-center px-8 text-center">
+      <Badge variant="destructive">
+        <CircleX data-icon="inline-start" />
+        <slot name="title" />
+      </Badge>
+      <p class="max-w-4xl p-2 text-base text-balance text-foreground sm:text-lg my-2">
+        <slot name="description" />
+      </p>
+      <slot name="details" />
+    </div>
+  </section>
+</main>

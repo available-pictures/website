@@ -1,0 +1,135 @@
+---
+/**
+ * Renders the site announcement and its supporting status message.
+ *
+ * @see {@link https://designsystem.digital.gov/components/alert/}
+ */
+
+import {
+  AlertDescription,
+  AlertTitle,
+  type Alert,
+} from "@available-pictures/ui/alert";
+import { Button } from "@available-pictures/ui/button";
+import { cn } from "@available-pictures/ui/lib/utils";
+import { Polymorphic } from "../polymorphic";
+import {
+  AnnouncementIcon,
+  type AnnouncementIconVariant,
+} from "./AnnouncementIcon";
+
+interface Props {
+  data?: {
+    enabled: boolean;
+    title?: string;
+    description?: string;
+    pinned?: boolean;
+    destructive?: boolean;
+    icon?: AnnouncementIconVariant;
+    style?: {
+      alert?: React.ComponentProps<typeof Alert>["style"];
+      icon?: React.ComponentProps<typeof AnnouncementIcon>["style"];
+      title?: React.ComponentProps<typeof AlertTitle>["style"];
+      description?: React.ComponentProps<typeof AlertDescription>["style"];
+    };
+    actions?: Array<
+      Pick<React.ComponentProps<typeof Button>, "variant"> & {
+        label: string;
+        url: string;
+      }
+    >;
+  };
+  compact?: boolean;
+}
+
+const { data: announcement, compact } = Astro.props;
+
+const announcementHeader = "announcement-alert-header";
+const announcementDescription = "announcement-alert-helper";
+---
+
+{announcement?.enabled && announcement.title ? (
+  <>
+    <div
+      aria-labelledby="announcement-alert-title"
+      aria-describedby="announcement-alert-description"
+      data-scroll-snap
+      data-scroll-snap-target={`#${announcementHeader}`}
+      data-scroll-snap-boundary={
+        announcement.pinned
+          ? `#${announcementDescription}`
+          : `#${announcementHeader}, #${announcementDescription}`
+      }
+      id={announcementHeader}
+      role="alert"
+      class={cn(
+        "rounded-none bg-background border-0 py-1 z-50 w-full text-sm",
+        "flex justify-center [&~div>header]:border-t [&~div>header]:border-accent",
+        announcement.destructive && "text-destructive",
+        announcement.pinned && "sticky top-0 [&~div>header]:top-8",
+      )}
+      style={announcement.style?.alert}
+    >
+      <div
+        class={cn(
+          "grid grid-cols-[auto_1fr] grid-rows-1 gap-2 gap-y-0 w-full box-border px-3",
+          compact && "2xl:container",
+        )}
+      >
+        <AnnouncementIcon
+          variant={announcement.icon}
+          style={announcement.style?.icon}
+        />
+        {announcement.title ? (
+          <AlertTitle
+            id="announcement-alert-title"
+            className="leading-6 min-w-16 truncate"
+            style={announcement.style?.title}
+          >
+            <Fragment set:html={announcement.title} />
+          </AlertTitle>
+        ) : null}
+        {announcement.actions?.length ? (
+          <div class="flex flex-row h-fit gap-1 col-start-3 row-start-1 row-span-2 mt-0">
+            {announcement.actions.map((action) => (
+              <Polymorphic
+                as="a"
+                to={Button}
+                size="xs"
+                href={action.url}
+                variant={action.variant}
+              >
+                {action.label}
+              </Polymorphic>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </div>
+
+    {announcement.description ? (
+      <div
+        id={announcementDescription}
+        role="status"
+        class="flex justify-center -mt-1 pt-0 pb-1"
+        style={announcement.style?.alert}
+      >
+        <div
+          class={cn(
+            "w-full box-border px-4 ",
+            compact && "2xl:container",
+            announcement.icon && "pl-9.5",
+          )}
+        >
+          <AlertDescription
+            id="announcement-alert-description"
+            className={cn(announcement.destructive && "text-destructive/90")}
+            style={announcement.style?.description}
+          >
+            <Fragment set:html={announcement.description} />
+          </AlertDescription>
+        </div>
+      </div>
+    ) : null}
+  </>
+) : null}

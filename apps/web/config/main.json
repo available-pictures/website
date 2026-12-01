@@ -1,0 +1,17 @@
+{
+  "title": "The Available Pictures",
+  "debug": {
+    "enabled": false
+  },
+  "terminal": {
+    "level": "debug"
+  },
+  "requests": {
+    "og": true,
+    "language": true
+  },
+  "cookies": {
+    "domain": "",
+    "maxAge": 31536000
+  }
+}

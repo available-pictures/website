@@ -1,0 +1,25 @@
+---
+import ErrorFooter from "./ErrorFooter.astro";
+import ErrorMain from "./ErrorMain.astro";
+---
+
+<div class="flex min-h-svh items-center justify-center p-4">
+  <div class="flex w-fit flex-col items-center">
+    <ErrorMain>
+      <Fragment slot="title">
+        <slot name="title" />
+      </Fragment>
+      <Fragment slot="description">
+        <slot name="description" />
+      </Fragment>
+      <Fragment slot="details">
+        <slot name="details" />
+      </Fragment>
+    </ErrorMain>
+    {Astro.slots.has("footer") ? (
+      <ErrorFooter>
+        <slot name="footer" />
+      </ErrorFooter>
+    ) : null}
+  </div>
+</div>

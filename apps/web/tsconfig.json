@@ -1,13 +1,27 @@
 {
-  "extends": [
-    "@available-pictures/typescript-plugin-config/tsconfig.react.json",
-    "astro/tsconfigs/strict"
-  ],
+  "extends": ["../../tsconfig.json"],
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"],
   "compilerOptions": {
+    "types": ["vite-plugin-arraybuffer/types"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@root/*": ["./*"],
+      "@packages/*": ["../../packages/*/src"],
+      "@packages/anchor/*": ["../../packages/anchor/src/*"],
+      "@packages/branding/*": ["../../packages/branding/src/*"],
+      "@packages/cookies/*": ["../../packages/cookies/src/*"],
+      "@packages/development/*": ["../../packages/development/src/*"],
+      "@packages/layouts/*": ["../../packages/layouts/src/*"],
+      "@packages/llm/*": ["../../packages/llm/src/*"],
+      "@packages/events/*": ["../../packages/events/src/*"],
+      "@packages/keyboard/*": ["../../packages/keyboard/src/*"],
+      "@packages/localization/*": ["../../packages/localization/src/*"],
+      "@packages/maintenance/*": ["../../packages/maintenance/src/*"],
+      "@packages/theme/*": ["../../packages/theme/src/*"],
+      "@packages/transition/*": ["../../packages/transition/src/*"],
+      "@packages/ui/*": ["../../packages/ui/src/*"],
+      "@packages/vite-tailwind-auto-source/*": ["../../packages/vite-tailwind-auto-source/src/*"]
     }
   }
 }

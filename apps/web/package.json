@@ -1,41 +1,61 @@
 {
-  "name": "web",
-  "version": "0.0.1",
-  "type": "module",
+  "name": "@available-pictures/website",
+  "version": "0.1.0",
   "private": true,
+  "description": "The website of an organization that develops software. Here, you can explore digital tools and applications designed to inspire new ideas.",
+  "homepage": "https://github.com/available-pictures",
+  "license": "MIT",
+  "author": {
+    "name": "@kenclaron",
+    "url": "https://github.com/kenclaron"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/available-pictures/website",
+    "directory": "apps/web"
+  },
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint",
-    "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "steiger": "steiger ./src"
   },
   "dependencies": {
-    "@astrojs/react": "^5",
-    "@available-pictures/ui": "^0.0.1-rc.12",
+    "@astrojs/node": "^11",
+    "@astrojs/react": "^7",
+    "@available-pictures/ui": "^0.2",
+    "@fontsource-variable/geist": "^5",
+    "@fontsource-variable/noto-sans-arabic": "^5",
+    "@fontsource-variable/noto-sans-jp": "^5",
+    "@fontsource-variable/noto-sans-sc": "^5",
+    "@takumi-rs/core": "^2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "astro": "^7",
-    "lucide-react": "^1.33.0",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "lucide-react": "^1.85",
+    "pathe": "^2",
+    "picocolors": "^1",
+    "react": "^19",
+    "react-device-detect": "^2",
+    "react-dom": "^19",
+    "rooks": "^9",
+    "satori": "^0.64",
+    "sharp": "^0.35"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9",
     "@eslint/js": "^10",
+    "@feature-sliced/steiger-plugin": "^0.8",
     "@tailwindcss/vite": "^4",
-    "@types/node": "^24",
-    "eslint": "^10",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
+    "@types/node": "^26",
+    "astro-purgecss": "^7",
     "globals": "^17",
-    "typescript": "~6",
-    "typescript-eslint": "^8"
-  },
-  "overrides": {
-    "react": "$react",
-    "react-dom": "$react-dom"
+    "steiger": "^0.10",
+    "typescript": "^6",
+    "vite-plugin-arraybuffer": "^0.1",
+    "vite-plugin-static-copy": "^4"
   }
 }

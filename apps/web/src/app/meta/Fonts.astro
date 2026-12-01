@@ -1,0 +1,43 @@
+---
+import latin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2";
+import cyrillic from "@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2";
+import arabic from "@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2";
+
+import geistCss from "../styles/fonts/geist.css?url";
+import chineseCss from "../styles/fonts/chinese.css?url";
+import japaneseCss from "../styles/fonts/japanese.css?url";
+
+const hasCyrillic = Astro.locals.localization.variant === "cyrillic";
+const hasArabic = Astro.locals.localization.variant === "arabic";
+const hasChinese = Astro.locals.localization.variant === "chinese";
+const hasJapanese = Astro.locals.localization.variant === "japanese";
+---
+
+<!-- Fonts -->
+<link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+{hasCyrillic ? (
+  <link rel="preload" href={cyrillic} as="font" type="font/woff2" crossorigin />
+) : null}
+{hasArabic ? (
+  <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />
+) : null}
+{hasChinese ? (
+  <link
+    rel="stylesheet"
+    href={chineseCss}
+    media="print"
+    onload="this.media='all'"
+    crossorigin
+  />
+) : null}
+{hasJapanese ? (
+  <link
+    rel="stylesheet"
+    href={japaneseCss}
+    media="print"
+    onload="this.media='all'"
+    crossorigin
+  />
+) : null}
+<link rel="stylesheet" href={geistCss} crossorigin />
+<!-- End Fonts -->

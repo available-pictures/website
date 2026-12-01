@@ -1,0 +1,21 @@
+---
+interface Props {
+  href?: string;
+}
+
+import { Button } from "@available-pictures/ui/button";
+import { Polymorphic } from "@packages/ui/polymorphic";
+---
+
+<Polymorphic
+  as="a"
+  to={Button}
+  href={Astro.props.href ?? "/"}
+  style={{ whiteSpace: "initial" }}
+  className="min-h-12 h-auto w-full text-center text-wrap wrap-anywhere transition-none md:min-h-8 md:w-fit md:transition-all"
+>
+  <slot name="icon" />
+  <p class="line-clamp-2">
+    <slot name="label" />
+  </p>
+</Polymorphic>

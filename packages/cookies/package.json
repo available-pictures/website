@@ -1,0 +1,13 @@
+{
+  "name": "@available-pictures/cookies",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "js-cookie": "^3"
+  },
+  "devDependencies": {
+    "@types/js-cookie": "^3",
+    "happy-dom": "^21"
+  }
+}

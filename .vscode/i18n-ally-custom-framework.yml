@@ -1,0 +1,7 @@
+languageIds:
+  - astro
+
+usageMatchRegex:
+  - "\\Wt\\(\\s*['\"`]({key})['\"`]"
+
+monopoly: true

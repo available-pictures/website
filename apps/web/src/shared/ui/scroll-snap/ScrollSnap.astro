@@ -1,0 +1,123 @@
+<!-- ScrollSnap -->
+<script is:inline>
+    (() => {
+        const SELECTOR = "[data-scroll-snap]";
+        const instances = new Map();
+
+        let previousScrollY = window.scrollY;
+        let direction = null;
+
+        function register(element) {
+            if (instances.has(element)) {
+                return;
+            }
+
+            const targetSelector = element.dataset.scrollSnapTarget;
+            const boundarySelector = element.dataset.scrollSnapBoundary;
+
+            if (!targetSelector || !boundarySelector) {
+                return;
+            }
+
+            const target = document.querySelector(targetSelector);
+
+            const boundaries = boundarySelector
+                .split(",")
+                .map((selector) => document.querySelector(selector.trim()))
+                .filter(Boolean);
+
+            if (!target || boundaries.length === 0) {
+                return;
+            }
+
+            instances.set(element, {
+                element,
+                target,
+                boundaries,
+            });
+        }
+
+        function unregister(element) {
+            instances.delete(element);
+        }
+
+        function sync() {
+            const elements = document.querySelectorAll(SELECTOR);
+            const currentElements = new Set(elements);
+
+            for (const element of instances.keys()) {
+                if (!currentElements.has(element)) {
+                    unregister(element);
+                }
+            }
+
+            elements.forEach(register);
+        }
+
+        function handleScroll() {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > previousScrollY) {
+                direction = "down";
+            } else if (currentScrollY < previousScrollY) {
+                direction = "up";
+            }
+
+            previousScrollY = currentScrollY;
+        }
+
+        function handleScrollEnd() {
+            for (const { target, boundaries } of instances.values()) {
+                const bottom = boundaries.reduce(
+                    (sum, bound) => sum + bound.getBoundingClientRect().height,
+                    0,
+                );
+
+                const top = target.getBoundingClientRect().top;
+
+                if (window.scrollY < bottom) {
+                    let y = 0;
+
+                    switch (direction) {
+                        case "down":
+                            y = bottom;
+                            break;
+                        case "up":
+                        default:
+                            y = top;
+                            break;
+                    }
+
+                    window.scrollTo({ top: y });
+
+                    return;
+                }
+            }
+        }
+
+        function init() {
+            window.addEventListener("scrollend", handleScrollEnd, {
+                passive: true,
+            });
+
+            window.addEventListener("resize", handleScrollEnd, {
+                passive: true,
+            });
+
+            window.addEventListener("scroll", handleScroll, {
+                passive: true,
+            });
+
+            document.addEventListener("astro:page-load", sync);
+
+            sync();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", init, { once: true });
+        } else {
+            init();
+        }
+    })();
+</script>
+<!-- End ScrollSnap -->

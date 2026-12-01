@@ -1,0 +1,59 @@
+---
+import { ArrowRight } from "lucide-react";
+import { useTranslation } from "@/shared/localization";
+import {
+    PageHero,
+    PageHeroHeading,
+    PageHeroDescription,
+    PageActions,
+} from "@/shared/ui/page-hero";
+import { Magnetic } from "@packages/ui/magnetic";
+import { Reveal } from "@/features/reveal";
+import HeroSpotlight from "@/widgets/hero/ui/HeroSpotlight.astro";
+import { Config } from "@/shared/config";
+import type { SpotlightModel } from "@/widgets/hero";
+import { Mailto, type EmailModel } from "@/entities/email";
+import { SPOTLIGHT_CONFIG_FILE } from "../model";
+import { EMAIL_CONFIG_FILE } from "../model";
+
+const spotlight = await Config.read<SpotlightModel>(SPOTLIGHT_CONFIG_FILE);
+const email = await Config.read<EmailModel>(EMAIL_CONFIG_FILE);
+
+const language = Astro.locals.localization.language;
+const { t } = useTranslation(language, ["home"]);
+---
+
+<PageHero>
+    {spotlight?.enabled ? (
+        <Reveal>
+            <HeroSpotlight data-llms-ignore href={spotlight.url}>
+                {t(spotlight.label)}
+                {spotlight.url ? (
+                    <ArrowRight
+                        data-icon="inline-end"
+                        className="rtl:rotate-180"
+                    />
+                ) : null}
+            </HeroSpotlight>
+        </Reveal>
+    ) : null}
+
+    <Reveal>
+        <PageHeroHeading>{t("home:title")}</PageHeroHeading>
+    </Reveal>
+    <Reveal>
+        <PageHeroDescription>{t("home:description")}</PageHeroDescription>
+    </Reveal>
+
+    {email?.enabled ? (
+        <Reveal>
+            <PageActions>
+                <Magnetic>
+                    <Mailto data-llms-ignore size="lg" email={email.address}>
+                        {t("home:contact")}
+                    </Mailto>
+                </Magnetic>
+            </PageActions>
+        </Reveal>
+    ) : null}
+</PageHero>

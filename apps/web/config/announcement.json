@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "destructive": false,
+  "pinned": true,
+  "icon": "triangle",
+  "title": "announcement:title",
+  "description": "announcement:description",
+  "style": {
+    "alert": {},
+    "title": {},
+    "description": {},
+    "icon": {}
+  },
+  "actions": [
+    {
+      "variant": "default",
+      "label": "announcement:action",
+      "url": "/"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+---
+interface Props {
+    containerQuerySelector?: HTMLElement;
+    containerClassName?: string;
+    childrenClassName?: string;
+}
+
+const containerQuerySelector = Astro.props.containerQuerySelector ?? "html";
+
+const containerClassName =
+    Astro.props.containerClassName ?? "disable-animation";
+
+const childrenClassName =
+    Astro.props.childrenClassName ?? "can-disable-animation";
+---
+
+<script
+    is:inline
+    define:vars={{
+        containerQuerySelector,
+        containerClassName,
+        childrenClassName,
+    }}
+>
+    const entry = performance.getEntriesByType("navigation")[0];
+
+    function requestContainerTransition() {
+        const container = document.querySelector(containerQuerySelector);
+
+        if (!container) {
+            throw new Error("Reducer could not find HTMLElement container");
+        }
+
+        container.className +=
+            (container.className ? " " : "") + containerClassName;
+    }
+
+    if (entry?.type === "reload") {
+        window.requestAnimationFrame(requestContainerTransition);
+    }
+</script>

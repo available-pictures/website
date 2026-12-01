@@ -1,0 +1,60 @@
+---
+import type { ComponentProps } from "astro/types";
+
+interface Props extends ComponentProps<typeof Page & typeof OpenGraph> {}
+
+import { ClientRouter } from "astro:transitions";
+import { I18nextProvider } from "@packages/localization/frontend";
+import { DirectionProvider } from "@available-pictures/ui/direction";
+import {
+  Anchor,
+  Debug,
+  Fonts,
+  Localization,
+  OpenGraph,
+  Page,
+  Redirect,
+  Site,
+  Reducer,
+  Theme,
+} from "@/app/meta";
+import { RevealObserver } from "@/features/reveal";
+import { TooltipProvider } from "@/features/tooltip";
+import { i18n } from "@/shared/localization";
+import { ScrollSnap } from "@/shared/ui/scroll-snap";
+
+const theme = Astro.locals.theme;
+const language = Astro.locals.localization.language;
+const direction = Astro.locals.localization.direction;
+const classList = {
+  dark: theme === "dark",
+  light: theme === "light",
+};
+const { title, description } = Astro.props;
+---
+
+<html lang={language} dir={direction} class:list={classList}>
+  <head>
+    <Site />
+    <Theme />
+    <Fonts />
+    <Page title={title} description={description} />
+    <OpenGraph title={title} description={description} />
+    <Localization />
+    <Anchor />
+    <Reducer />
+    <RevealObserver />
+    <ScrollSnap />
+    <Debug />
+    <ClientRouter />
+  </head>
+  <Redirect>
+    <DirectionProvider client:load direction={direction}>
+      <I18nextProvider i18n={i18n}>
+        <TooltipProvider client:load>
+          <slot />
+        </TooltipProvider>
+      </I18nextProvider>
+    </DirectionProvider>
+  </Redirect>
+</html>

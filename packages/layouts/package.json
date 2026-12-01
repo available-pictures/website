@@ -1,0 +1,14 @@
+{
+  "name": "@available-pictures/layouts",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@available-pictures/ui": "^0.2",
+    "lucide-react": "^1.85"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

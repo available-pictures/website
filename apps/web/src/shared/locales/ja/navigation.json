@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "primary": "メイン",
+    "projects": "プロジェクト",
+    "information": "情報"
+  },
+  "home": { "title": "ホーム" },
+  "error": {
+    "title": "エラーページ",
+    "description": "開発モードが有効になっているため、このページが表示されています"
+  },
+  "opensource": {
+    "title": "オープンソース",
+    "description": "コンポーネントのソースコードはこちらからご覧いただけます"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "description": "個人の財務を管理するためのサービスとアプリ"
+  },
+  "exfriends": {
+    "title": "Ex-Friends",
+    "description": "一人称視点のナラティブコンピューターゲーム"
+  },
+  "title": "ナビゲーション",
+  "description": "移動先を選択してください",
+  "open": "ナビゲーションパネルを開く",
+  "close": "閉じる"
+}

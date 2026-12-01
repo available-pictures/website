@@ -1,0 +1,10 @@
+<script>
+  import { DEFAULT_THEMES } from "@packages/theme";
+  import { Theme } from "../lib";
+
+  Theme.subscribe(({ resolved }) => {
+    for (const theme of [DEFAULT_THEMES.LIGHT, DEFAULT_THEMES.DARK]) {
+      document.documentElement.classList.toggle(theme, resolved === theme);
+    }
+  });
+</script>

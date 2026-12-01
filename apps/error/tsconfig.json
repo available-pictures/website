@@ -1,0 +1,17 @@
+{
+  "extends": ["../../tsconfig.json"],
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "types": ["vite-plugin-arraybuffer/types"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@root/*": ["./*"],
+      "@packages/*": ["../../packages/*/src"],
+      "@packages/layouts/*": ["../../packages/layouts/src/*"],
+      "@packages/ui/*": ["../../packages/ui/src/*"],
+      "@packages/vite-tailwind-auto-source/*": ["../../packages/vite-tailwind-auto-source/src/*"],
+      "@packages/branding/*": ["../../packages/branding/src/*"]
+    }
+  }
+}
