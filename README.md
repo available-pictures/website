@@ -10,15 +10,15 @@ The `@available-pictures` scope resolves through `.npmrc` to the GitHub Packages
 .
 |-- apps/
 |   |-- error/                 Standalone static nginx error pages (uses packages/layouts)
-|   `-- web/                   Main website with information
+|   └-- web/                   Main website with information
 |       |
 |       |-- config/            configurable site data as JSON
 |       |-- public/            static assets
-|       `-- src/               sources
+|       └-- src/               sources
 |
 |-- packages/                  Shared packages for /apps
-|   `-- layouts/               Reusable page layouts, including the error layout
-`-- ...
+|   └-- layouts/               Reusable page layouts, including the error layout
+└-- ...
 ```
 
 ## Getting started
