@@ -59,7 +59,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install dependencies
-        run: npm ci --userconfig "$RUNNER_TEMP/npmrc"
+        # https://github.com/npm/cli/issues/4828
+        run: rm -rf node_modules package-lock.json
+        run: npm install
+        env:
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/npmrc
 
       - name: Run repository checks and build
         run: npm run build
