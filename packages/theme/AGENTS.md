@@ -21,4 +21,4 @@ This package defines supported themes and manages theme state, events, and brows
 
 ## Validation
 
-Run `npm test -- packages/theme`, then the root `npm run lint` and `npm run format` checks. Use `npm run typecheck` and `npm run build` when changing theme constants, public exports, or browser integration.
+Run `npm run test -- packages/theme`, then the root `npm run lint` and `npm run format` checks. Use `npm run typecheck` and `npm run build` when changing theme constants, public exports, or browser integration.

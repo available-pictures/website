@@ -16,4 +16,4 @@ This package contains reusable visual brand components.
 
 ## Validation
 
-The package currently has no dedicated test files. Run the root `npm test`, `npm run lint`, and `npm run format` checks, and use `npm run build` to verify integration with the web app. Add focused tests when changing behavior that can be covered without a browser.
+The package currently has no dedicated test files. Run the root `npm run test`, `npm run lint`, and `npm run format` checks, and use `npm run build` to verify integration with the web app. Add focused tests when changing behavior that can be covered without a browser.

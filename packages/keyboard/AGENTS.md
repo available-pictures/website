@@ -21,4 +21,4 @@ This package provides keyboard shortcut handling and accessibility helpers.
 
 ## Validation
 
-Run `npm test -- packages/keyboard`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing the frontend entry point or React integration.
+Run `npm run test -- packages/keyboard`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing the frontend entry point or React integration.

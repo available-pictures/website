@@ -18,4 +18,4 @@ This package provides namespaced event-name generation.
 
 ## Validation
 
-Run `npm test -- packages/events`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing the public export.
+Run `npm run test -- packages/events`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing the public export.

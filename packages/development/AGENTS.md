@@ -21,4 +21,4 @@ This package provides shared development logging infrastructure.
 
 ## Validation
 
-Run `npm test -- packages/development`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing import boundaries or production-tree-shaking behavior.
+Run `npm run test -- packages/development`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing import boundaries or production-tree-shaking behavior.

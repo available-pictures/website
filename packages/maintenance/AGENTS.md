@@ -20,4 +20,4 @@ This package provides maintenance state and an Astro middleware factory.
 
 ## Validation
 
-Run `npm test -- packages/maintenance`, then the root `npm run lint` and `npm run format` checks. Use `npm run typecheck` and `npm run build` when changing the Astro middleware integration.
+Run `npm run test -- packages/maintenance`, then the root `npm run lint` and `npm run format` checks. Use `npm run typecheck` and `npm run build` when changing the Astro middleware integration.

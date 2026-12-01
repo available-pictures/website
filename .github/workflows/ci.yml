@@ -30,7 +30,7 @@ jobs:
           - check: format
             command: npm run format
           - check: tests
-            command: npm test
+            command: npm run test
           - check: typecheck
             command: npm run typecheck
           - check: steiger

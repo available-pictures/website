@@ -70,7 +70,7 @@ Run commands from the repository root:
 2. `npm run steiger`
 3. `npm run lint`
 4. `npm run format`
-5. `npm test`
+5. `npm run test`
 6. `npm run build`
 
 After building, verify that the Tailwind auto-source plugin restored its target CSS files and that the working tree contains no unintended generated changes.

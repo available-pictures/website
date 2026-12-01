@@ -34,7 +34,7 @@ Run commands from the repository root:
 | -------------------- | --------------------------------------- |
 | `npm ci`             | Install locked workspace dependencies.  |
 | `npm start`          | Start the development server.           |
-| `npm test`           | Run the Vitest suite once.              |
+| `npm run test`       | Run the Vitest suite once.              |
 | `npm run test:watch` | Run Vitest in watch mode.               |
 | `npm run build`      | Build the application and packages.     |
 | `npm run preview`    | Preview the production build.           |
@@ -45,7 +45,7 @@ Run commands from the repository root:
 | `npm run typecheck`  | Run workspace typechecks through Turbo. |
 | `npm run steiger`    | Check Feature-Sliced Design boundaries. |
 
-For one package with tests, run a focused command such as `npm test -- packages/cookies`. Some packages currently have no dedicated test files; use the root suite for those packages.
+For one package with tests, run a focused command such as `npm run test -- packages/cookies`. Some packages currently have no dedicated test files; use the root suite for those packages.
 
 ## Architecture rules
 
@@ -75,7 +75,7 @@ Run focused checks while iterating, then the broadest relevant checks before fin
 
 1. Run tests nearest to the changed code.
 2. Run `npm run lint` and `npm run format`.
-3. Run `npm test` for repository-wide regression coverage.
+3. Run `npm run test` for repository-wide regression coverage.
 4. Run `npm run typecheck` and `npm run steiger` for app or architecture changes.
 5. Run `npm run build` for app, package-export, or production-bundling changes.
 6. Inspect the final diff for unintended generated or formatting changes.

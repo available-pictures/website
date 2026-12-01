@@ -19,4 +19,4 @@ This package provides the browser cookie facade used by the web app.
 
 ## Validation
 
-Run `npm test -- packages/cookies`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing the frontend entry point or production bundling behavior.
+Run `npm run test -- packages/cookies`, then the root `npm run lint` and `npm run format` checks. Use `npm run build` when changing the frontend entry point or production bundling behavior.

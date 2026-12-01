@@ -21,4 +21,4 @@ This package provides a Vite plugin that discovers Tailwind source files and upd
 
 ## Validation
 
-Run `npm test -- packages/vite-tailwind-auto-source`, then the root `npm run lint` and `npm run format` checks. Run `npm run build` and inspect the diff afterward to confirm that all target CSS files were restored.
+Run `npm run test -- packages/vite-tailwind-auto-source`, then the root `npm run lint` and `npm run format` checks. Run `npm run build` and inspect the diff afterward to confirm that all target CSS files were restored.

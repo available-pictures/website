@@ -21,4 +21,4 @@ This package integrates i18next with shared, React, and server-side code.
 
 ## Validation
 
-Run `npm test -- packages/localization`, then the root `npm run lint` and `npm run format` checks. Use `npm run typecheck` and `npm run build` when changing shared, frontend, or backend entry points.
+Run `npm run test -- packages/localization`, then the root `npm run lint` and `npm run format` checks. Use `npm run typecheck` and `npm run build` when changing shared, frontend, or backend entry points.

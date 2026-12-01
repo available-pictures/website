@@ -45,7 +45,7 @@ the token in your user-level npm configuration or a secret store, never in the r
 ```sh
 npm run lint
 npm run format
-npm test
+npm run test
 npm run typecheck
 npm run steiger
 npm run build

@@ -19,4 +19,4 @@ This package contains shared Astro and React UI components used by the web app.
 
 ## Validation
 
-Run `npm test -- packages/ui`, then the root `npm run lint` and `npm run format` checks. Run `npm run typecheck`, `npm run steiger`, and `npm run build` for public API or app-integration changes.
+Run `npm run test -- packages/ui`, then the root `npm run lint` and `npm run format` checks. Run `npm run typecheck`, `npm run steiger`, and `npm run build` for public API or app-integration changes.
