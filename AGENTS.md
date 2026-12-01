@@ -18,7 +18,7 @@ Read the authoritative documentation before making changes:
 
 ## Requirements
 
-Use Node.js `>=26.0.0` and npm `12.0.2`. Read access to the `@available-pictures`
+Use Node.js `>=26.0.0` and npm `^12.0.0`. Read access to the `@available-pictures`
 GitHub Packages scope is required for installation. Configure npm authentication outside
 the repository; never commit package tokens.
 
