@@ -1,0 +1,9 @@
+{
+  "name": "@available-pictures/theme",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "happy-dom": "^21"
+  }
+}

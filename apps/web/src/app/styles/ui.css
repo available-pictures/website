@@ -1,0 +1,7 @@
+@import "@packages/transition/ssr.default.css";
+@import "@available-pictures/ui/styles/index.css";
+@import "@packages/transition/reducer.default.css";
+@import "@packages/transition/scroll.default.css";
+@import "./fonts/fonts.css";
+
+@source "../../../../../packages/ui/src";

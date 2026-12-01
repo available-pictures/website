@@ -1,0 +1,14 @@
+@utility can-disable-animation-utility {
+  animation: none !important;
+  transition: none !important;
+}
+
+.disable-animation .can-disable-animation {
+  @apply can-disable-animation-utility;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .can-disable-animation {
+    @apply can-disable-animation-utility;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "primary": "الأساسية",
+    "projects": "المشاريع",
+    "information": "المعلومات"
+  },
+  "home": {
+    "title": "الرئيسية"
+  },
+  "error": {
+    "title": "صفحة خطأ",
+    "description": "أنت ترى هذا لأنه تم تمكين وضع التطوير"
+  },
+  "opensource": {
+    "description": "هنا يمكنك عرض الكود المصدري للمكوّنات",
+    "title": "موقع مفتوح المصدر"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "description": "متتبع مالي شخصي رقمي"
+  },
+  "exfriends": {
+    "title": "Ex-Friends",
+    "description": "لعبة سرد قصصي"
+  },
+  "title": "التنقل",
+  "description": "اختر إلى أين تريد الذهاب",
+  "open": "فتح لوحة التنقل",
+  "close": "إغلاق"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@available-pictures/llm",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "astro-llms-md": "^3"
+  },
+  "peerDependencies": {
+    "astro": "^7"
+  }
+}

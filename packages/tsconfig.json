@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@packages/*": ["./*/src"],
+      "@packages/anchor/*": ["./anchor/src/*"],
+      "@packages/branding/*": ["./branding/src/*"],
+      "@packages/cookies/*": ["./cookies/src/*"],
+      "@packages/development/*": ["./development/src/*"],
+      "@packages/layouts/*": ["./layouts/src/*"],
+      "@packages/events/*": ["./events/src/*"],
+      "@packages/keyboard/*": ["./keyboard/src/*"],
+      "@packages/localization/*": ["./localization/src/*"],
+      "@packages/maintenance/*": ["./maintenance/src/*"],
+      "@packages/theme/*": ["./theme/src/*"],
+      "@packages/ui/*": ["./ui/src/*"],
+      "@packages/transition/*": ["./transition/src/*"]
+    }
+  }
+}

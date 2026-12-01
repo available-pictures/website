@@ -1,0 +1,12 @@
+{
+  "name": "@available-pictures/branding",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "favicon:generate": "node ./favicon/generate.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35"
+  }
+}

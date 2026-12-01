@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "primary": "Primary",
+    "projects": "Projects",
+    "information": "Information"
+  },
+  "home": { "title": "Home" },
+  "error": {
+    "title": "Page with error",
+    "description": "You see this because debug mode is enabled"
+  },
+  "opensource": {
+    "title": "Open-Source Website",
+    "description": "You can view the source code of the components here"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "description": "Digital personal financial tracker"
+  },
+  "exfriends": {
+    "title": "Ex-Friends",
+    "description": "Storytelling game"
+  },
+  "title": "Navigation",
+  "description": "Select the page you want to go to",
+  "open": "Open navigation",
+  "close": "Close"
+}

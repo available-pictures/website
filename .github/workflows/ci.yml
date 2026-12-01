@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: "Full Node Docker image tag (requires >= 26, e.g., 26-alpine)"
+        required: false
+        type: string
+        default: "26-alpine"
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  checks:
+    name: Check ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: lint
+            command: npm run lint
+          - check: format
+            command: npm run format
+          - check: tests
+            command: npm test
+          - check: typecheck
+            command: npm run typecheck
+          - check: steiger
+            command: npm run steiger
+    steps:
+      - name: Check out source
+        uses: actions/checkout@7
+        with:
+          persist-credentials: false
+
+      - name: Resolve Node.js runtime version
+        id: node-version
+        shell: bash
+        env:
+          NODE_VERSION: ${{ inputs.node_version || '26-alpine' }}
+        run: echo "version=${NODE_VERSION%%-*}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@7
+        with:
+          node-version: ${{ steps.node-version.outputs.version }}
+          cache: npm
+
+      - name: Use the repository npm version
+        run: npm install --global npm@">=12.0.0"
+
+      - name: Configure GitHub Packages authentication
+        run: printf '//npm.pkg.github.com/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$RUNNER_TEMP/npmrc"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci --userconfig "$RUNNER_TEMP/npmrc"
+
+      - name: Run check
+        run: ${{ matrix.command }}
+
+  dockerfiles:
+    name: Validate ${{ matrix.service }} Dockerfile
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - web
+          - error
+    steps:
+      - name: Check out source
+        uses: actions/checkout@7
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@4
+
+      - name: Validate Compose configuration
+        env:
+          NODE_VERSION: ${{ inputs.node_version || '26-alpine' }}
+        run: |
+          touch "$RUNNER_TEMP/npmrc"
+          NPMRC_FILE="$RUNNER_TEMP/npmrc" docker compose config --quiet
+
+      - name: Check Dockerfile
+        env:
+          NODE_VERSION: ${{ inputs.node_version || '26-alpine' }}
+        run: docker buildx build --check --build-arg NODE_VERSION="$NODE_VERSION" --file "apps/${{ matrix.service }}/Dockerfile" .

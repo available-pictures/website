@@ -1,0 +1,51 @@
+@keyframes reveal-unblur {
+  from {
+    filter: blur(var(--reveal-blur));
+    opacity: 0.95;
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.reveal {
+  --reveal-blur: 16px;
+  filter: blur(var(--reveal-blur));
+  opacity: 0.75;
+}
+
+.reveal.reveal-active {
+  animation: reveal-unblur 250ms ease-out both;
+}
+
+.reveal.reveal-visible {
+  filter: none;
+  opacity: 1;
+  animation: none;
+}
+
+.disable-reveal .reveal:not(.reveal-active) {
+  animation: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 640px) {
+  .reveal {
+    --reveal-blur: 8px;
+  }
+}
+
+/* Уважение системной настройки уменьшения движения. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.reveal-active,
+  .reveal.reveal-visible {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}

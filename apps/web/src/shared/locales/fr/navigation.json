@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "primary": "Principales",
+    "projects": "Projets",
+    "information": "Informations"
+  },
+  "home": {
+    "title": "Accueil"
+  },
+  "error": {
+    "title": "Page d’erreur",
+    "description": "Vous voyez ceci car le mode développement est activé"
+  },
+  "opensource": {
+    "title": "Open Source",
+    "description": "Vous pouvez consulter ici le code source de nos composants"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "description": "Service et application pour gérer ses finances personnelles"
+  },
+  "exfriends": {
+    "title": "Ex-Friends",
+    "description": "Jeu vidéo narratif à la première personne"
+  },
+  "title": "Navigation",
+  "description": "Choisissez où aller",
+  "open": "Ouvrir le panneau de navigation",
+  "close": "Fermer"
+}

@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+**/node_modules
+**/dist
+**/.astro
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example

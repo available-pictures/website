@@ -1,0 +1,13 @@
+@keyframes animation-anchor-highlight {
+  0%,
+  100% {
+    background-color: initial;
+  }
+  50% {
+    background-color: var(--accent, #323232);
+  }
+}
+
+.animate-highlight {
+  animation: animation-anchor-highlight 1000ms ease-in-out forwards;
+}

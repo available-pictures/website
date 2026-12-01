@@ -1,0 +1,154 @@
+```yaml
+name: Publish containers
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: "Full Node Docker image tag (requires >= 26, e.g., 26-alpine)"
+        required: false
+        type: string
+        default: "26-alpine"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify the full project
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@7
+        with:
+          persist-credentials: false
+
+      - name: Resolve Node.js runtime version
+        id: node-version
+        shell: bash
+        env:
+          NODE_VERSION: ${{ inputs.node_version || '26-alpine' }}
+        run: echo "version=${NODE_VERSION%%-*}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@7
+        with:
+          node-version: ${{ steps.node-version.outputs.version }}
+          cache: npm
+
+      - name: Use the repository npm version
+        run: npm install --global npm@">=12.0.0"
+
+      - name: Configure GitHub Packages authentication
+        run: printf '//npm.pkg.github.com/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$RUNNER_TEMP/npmrc"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci --userconfig "$RUNNER_TEMP/npmrc"
+
+      - name: Run repository checks and build
+        run: npm run build
+
+  publish:
+    name: Publish ${{ matrix.service }} image
+    runs-on: ubuntu-latest
+    needs: verify
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - web
+          - error
+    steps:
+      - name: Check out source
+        uses: actions/checkout@7
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@4
+
+      - name: Configure npm authentication for the build
+        run: printf '//npm.pkg.github.com/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$RUNNER_TEMP/npmrc"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Read image package version
+        id: image-version
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          VERSION="$(jq -r '.version // empty' "apps/${SERVICE}/package.json")"
+
+          if [ -z "$VERSION" ]; then
+            echo "Missing version in apps/${SERVICE}/package.json" >&2
+            exit 1
+          fi
+
+          printf 'version=%s\n' "$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve image version tag
+        id: version-tag
+        env:
+          VERSION: ${{ steps.image-version.outputs.version }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          TAG="$VERSION"
+
+          if [ "$REF_TYPE" = "branch" ] && [ "$REF_NAME" != "main" ]; then
+            BRANCH="$(printf '%s' "$REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9_.-]+/-/g; s/^-+//; s/-+$//')"
+
+            if [ -z "$BRANCH" ]; then
+              echo "Invalid branch name: $REF_NAME" >&2
+              exit 1
+            fi
+
+            TAG="${TAG}-${BRANCH}"
+          fi
+
+          printf 'tag=%s\n' "$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Generate image metadata
+        id: metadata
+        uses: docker/metadata-action@6
+        with:
+          images: ghcr.io/${{ github.repository }}/${{ matrix.service }}
+          tags: |
+            type=raw,value=latest
+            type=raw,value=${{ steps.version-tag.outputs.tag }}
+            type=sha,prefix=sha-
+
+      - name: Build and publish image
+        uses: docker/build-push-action@7
+        with:
+          context: .
+          file: apps/${{ matrix.service }}/Dockerfile
+          push: true
+          build-args: |
+            NODE_VERSION=${{ inputs.node_version || '26-alpine' }}
+          tags: ${{ steps.metadata.outputs.tags }}
+          labels: ${{ steps.metadata.outputs.labels }}
+          secret-files: |
+            npmrc=${{ runner.temp }}/npmrc
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+```

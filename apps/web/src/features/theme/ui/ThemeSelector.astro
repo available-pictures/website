@@ -1,0 +1,26 @@
+---
+interface Props extends Omit<
+  React.ComponentProps<typeof ThemeSelectorReact>,
+  "defaultTheme" | "cookies" | "lng" | "resources"
+> {}
+
+import type * as React from "react";
+import { getI18nResources, LANGUAGES } from "@/shared/localization";
+import { ThemeSelector as ThemeSelectorReact } from "./ThemeSelector";
+import { Config } from "@/shared/config";
+
+const { cookies } = await Config.main();
+
+const theme = Astro.locals.theme;
+const language = Astro.locals.localization.language;
+const resources = getI18nResources(["theme"], LANGUAGES);
+---
+
+<ThemeSelectorReact
+  client:visible
+  {...Astro.props}
+  cookies={{ ...cookies }}
+  defaultTheme={theme}
+  resources={resources}
+  lng={language}
+/>

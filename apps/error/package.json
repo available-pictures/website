@@ -1,0 +1,25 @@
+{
+  "name": "@available-pictures/error",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7",
+    "@available-pictures/ui": "^0.2",
+    "astro": "^7",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9",
+    "@tailwindcss/vite": "^4",
+    "typescript": "^6"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "lokalise.i18n-ally",
+    "astro-build.astro-vscode",
+    "vitest.explorer"
+  ]
+}

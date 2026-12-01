@@ -1,0 +1,17 @@
+---
+import "@/app/styles/index.css";
+
+import { PageLayout } from "@/app/layouts/page";
+import { Logo } from "@packages/branding/logo";
+import HomeHero from "./HomeHero.astro";
+import { Reveal } from "@/features/reveal";
+
+const initialLightTheme = Astro.locals.theme !== "dark";
+---
+
+<PageLayout compact footer title="home:title" description="home:description">
+  <Reveal className="grid place-items-center overflow-x-clip mx-auto px-8 pbs-12 pbe-8">
+    <Logo client:visible initialLightTheme={initialLightTheme} />
+  </Reveal>
+  <HomeHero />
+</PageLayout>

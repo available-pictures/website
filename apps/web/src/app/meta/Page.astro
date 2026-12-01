@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: LocaleKey;
+  description?: LocaleKey;
+}
+
+import { Debug, getPackageName } from "@/shared/debug";
+import { Config } from "@/shared/config";
+import { useTranslation, type LocaleKey } from "@/shared/localization";
+
+const pkgTitle = import.meta.env.DEV ? await getPackageName() : null;
+
+const config = await Config.main();
+
+const language = Astro.locals.localization.language;
+const { t } = useTranslation(language);
+
+const title = [
+  t(Astro.props.title),
+  config.title,
+  Debug.enabled ? pkgTitle : null,
+]
+  .filter(Boolean)
+  .join(" - ");
+
+const description = Astro.props.description ? t(Astro.props.description) : null;
+---
+
+<!-- Page -->
+<title>{title}</title>
+{description ? <meta name="description" content={description} /> : null}
+<link rel="canonical" href={Astro.url.origin + Astro.url.pathname} />
+<!-- End Page -->

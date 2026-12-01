@@ -1,0 +1,10 @@
+{
+  "name": "@available-pictures/keyboard",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "react-device-detect": "^2",
+    "tinykeys": "^4"
+  }
+}

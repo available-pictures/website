@@ -1,0 +1,134 @@
+---
+interface Props {
+    min?: number;
+    step?: number;
+    max?: number;
+}
+
+const { min = 250, step = 125, max = 1000 } = Astro.props;
+---
+
+<script is:inline define:vars={{ min, step, max }}>
+    (() => {
+        const SELECTOR = "[data-reveal]";
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+
+        let observer;
+
+        function showImmediately(element) {
+            element.classList.remove("reveal-active");
+            element.classList.add("reveal-visible");
+            element.style.animationDelay = "";
+        }
+
+        function reveal(element, delay = 0) {
+            if (reducedMotion.matches) {
+                showImmediately(element);
+                return;
+            }
+
+            element.classList.remove("reveal-visible", "reveal-active");
+            element.style.animationDelay = `${Math.min(Math.max(delay, min), max)}ms`;
+
+            void element.offsetWidth;
+
+            element.classList.add("reveal-active");
+        }
+
+        function isVisible(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top < window.innerHeight &&
+                rect.bottom > 0 &&
+                rect.left < window.innerWidth &&
+                rect.right > 0
+            );
+        }
+
+        function isProcessed(element) {
+            return (
+                element.classList.contains("reveal-visible") ||
+                element.classList.contains("reveal-active")
+            );
+        }
+
+        function initialize() {
+            // Disconnect the observer from the previous page.
+            observer?.disconnect();
+
+            const elements = [...document.querySelectorAll(SELECTOR)];
+
+            if (reducedMotion.matches) {
+                elements.forEach(showImmediately);
+                return;
+            }
+
+            const skipInitial =
+                document.documentElement.classList.contains("disable-reveal");
+
+            elements.forEach((element, index) => {
+                // Keep processed elements unchanged.
+                if (isProcessed(element)) {
+                    return;
+                }
+
+                if (isVisible(element)) {
+                    if (skipInitial) {
+                        showImmediately(element);
+                    } else {
+                        reveal(element, index * step);
+                    }
+                }
+            });
+
+            observer = new IntersectionObserver(
+                (entries) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) {
+                            continue;
+                        }
+
+                        const element = entry.target;
+                        observer.unobserve(element);
+
+                        if (isProcessed(element)) {
+                            continue;
+                        }
+
+                        reveal(element);
+                    }
+                },
+                { threshold: 0, rootMargin: "32px" },
+            );
+
+            elements.forEach((element) => {
+                if (!isProcessed(element)) {
+                    observer.observe(element);
+                }
+            });
+        }
+
+        reducedMotion.addEventListener("change", (event) => {
+            if (!event.matches) {
+                return;
+            }
+            observer?.disconnect();
+            document.querySelectorAll(SELECTOR).forEach(showImmediately);
+        });
+
+        // Client-side navigation (View Transitions).
+        // This event also fires on the initial load when ClientRouter is active.
+        document.addEventListener("astro:page-load", initialize);
+
+        // Fallback for pages without ClientRouter.
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initialize, {
+                once: true,
+            });
+        } else {
+            initialize();
+        }
+    })();
+</script>

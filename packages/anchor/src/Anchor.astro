@@ -1,0 +1,91 @@
+---
+interface Props {
+    timeout?: number;
+    highlightClassName?: string;
+}
+
+const highlightClassName =
+    Astro.props.highlightClassName ?? "animate-highlight";
+
+const timeout = Astro.props.timeout ?? 1000;
+---
+
+<script define:vars={{ timeout, highlightClassName }}>
+    function handleClick(event) {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const target = event.target.closest("a");
+
+        if (!target) {
+            return;
+        }
+
+        const url = new URL(target.href, location.href);
+
+        if (
+            url.origin !== location.origin ||
+            url.pathname !== location.pathname ||
+            url.search !== location.search
+        ) {
+            // Continue with default behaviour for links to other pages
+
+            return;
+        }
+
+        if (url.hash) {
+            // Anchor with href="#hash"
+
+            event.target.scrollIntoView();
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+
+            const view = document.querySelector(url.hash);
+
+            if (!(view instanceof HTMLElement)) {
+                return;
+            }
+
+            if (!view.classList.contains(highlightClassName)) {
+                view.classList.add(highlightClassName);
+
+                setTimeout(
+                    () => view.classList.remove(highlightClassName),
+                    timeout,
+                );
+            }
+
+            if (location.hash !== url.hash) {
+                history.pushState("", document.title, url.href);
+            }
+
+            return;
+        }
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        location.hash = url.hash;
+
+        if (!url.hash) {
+            // Url equals to current page
+
+            if (window.scrollY === 0) {
+                // Current window is scrolled to top already
+                window.location.reload();
+                return;
+            }
+
+            window.scrollTo({ top: 0 });
+            history.replaceState(
+                "",
+                document.title,
+                window.location.pathname + window.location.search,
+            );
+        }
+    }
+
+    document.addEventListener("click", handleClick);
+</script>

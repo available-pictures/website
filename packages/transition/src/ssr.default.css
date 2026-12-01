@@ -1,0 +1,6 @@
+astro-island[ssr] {
+  & button {
+    cursor: progress;
+    opacity: 0.75;
+  }
+}

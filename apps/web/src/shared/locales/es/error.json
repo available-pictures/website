@@ -1,0 +1,8 @@
+{
+  "404": "Parece que esta página no existe",
+  "500": "Se produjo un error inesperado",
+  "503": "Servicio no disponible temporalmente",
+  "return": "Volver a la página principal",
+  "details": "Ver detalles",
+  "title": "Error"
+}

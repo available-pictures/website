@@ -1,0 +1,8 @@
+{
+  "404": "It looks like this page doesn't exist",
+  "500": "An unexpected error occurred",
+  "503": "Service temporarily unavailable",
+  "return": "Return to main page",
+  "details": "More details",
+  "title": "Error"
+}

@@ -1,29 +1,51 @@
 {
-  "name": "astro-monorepo",
-  "version": "0.0.1",
+  "name": "@available-pictures/website",
+  "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "build": "turbo build",
-    "dev": "turbo dev",
-    "lint": "turbo lint",
-    "format": "turbo format",
-    "typecheck": "turbo typecheck"
-  },
-  "devDependencies": {
-    "@available-pictures/typescript-plugin-config": "^1.0.0",
-    "babel-plugin-react-compiler": "^1.0.0",
-    "prettier": "^3.8.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.8.0",
-    "turbo": "^2.9.18",
-    "typescript": "~6"
-  },
-  "packageManager": "npm@12.0.2",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "description": "The monorepo of an organization that develops software.",
+  "license": "MIT",
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "turbo build",
+    "start": "turbo dev",
+    "preview": "turbo preview",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "typecheck": "turbo typecheck",
+    "steiger": "turbo steiger",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@available-pictures/ui": "^0.2"
+  },
+  "devDependencies": {
+    "@available-pictures/oxlint-plugin-config": "^1",
+    "@available-pictures/typescript-plugin-config": "^1",
+    "@vitest/coverage-v8": "^5.0.3",
+    "oxfmt": "^0.81",
+    "oxlint": "^1.96",
+    "sass-embedded": "^1",
+    "turbo": "^2",
+    "typescript": "~6",
+    "vitest": "^5"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "^12.0.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": ">=26.0.0",
+      "onFail": "error"
+    }
+  }
 }

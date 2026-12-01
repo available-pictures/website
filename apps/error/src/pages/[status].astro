@@ -1,0 +1,70 @@
+---
+import { ExternalLink } from "lucide-react";
+import { ErrorPage, ErrorBack } from "@packages/layouts/error";
+import { Favicons } from "@packages/branding/favicon";
+import { DEFAULT_THEMES } from "@packages/theme";
+
+import "../ui.css";
+
+export function getStaticPaths() {
+  const ERRORS = {
+    "400": "Bad Request",
+    "401": "Unauthorized",
+    "402": "Payment Required",
+    "403": "Forbidden",
+    "404": "Not Found",
+    "500": "Internal Server Error",
+    "501": "Not Implemented",
+    "502": "Bad Gateway",
+    "503": "Service temporarily unavailable",
+    "504": "Gateway Timeout",
+    "50x": "An unexpected error occurred",
+  } as const;
+
+  return Object.entries(ERRORS).map(([status, description]) => ({
+    params: { status },
+    props: { description, redirect: status.startsWith("4") },
+  }));
+}
+
+const { description, redirect } = Astro.props;
+const theme = DEFAULT_THEMES.SYSTEM;
+const title = "Error";
+const back = "Return";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <Favicons
+      theme={theme}
+      system="/favicon.svg"
+      light="/favicon.light.svg"
+      dark="/favicon.dark.svg"
+    />
+    <!--# echo var='error_page_meta' encoding='none' -->
+  </head>
+  <body>
+    <ErrorPage>
+      <Fragment slot="title">{title}</Fragment>
+      <Fragment slot="description">{description}</Fragment>
+      <Fragment slot="details">
+        <span class="text-sm text-muted-foreground">
+          <!--# echo var='error_page_additional_information' -->
+        </span>
+      </Fragment>
+      {redirect ? (
+        <Fragment slot="footer">
+          <ErrorBack>
+            <ExternalLink slot="icon" data-icon="inline-start" />
+            <Fragment slot="label">{back}</Fragment>
+          </ErrorBack>
+        </Fragment>
+      ) : null}
+    </ErrorPage>
+  </body>
+</html>

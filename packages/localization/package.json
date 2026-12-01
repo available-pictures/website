@@ -1,0 +1,10 @@
+{
+  "name": "@available-pictures/localization",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "i18next": "^27",
+    "react-i18next": "^18"
+  }
+}

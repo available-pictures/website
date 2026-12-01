@@ -1,0 +1,51 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+import { Author } from "@/entities/author";
+import { OpenSource } from "@/entities/opensource";
+import { Organization } from "@/entities/organization";
+import { Reveal } from "@/features/reveal";
+import { useTranslation } from "@/shared/localization";
+import { PlainLink } from "@/shared/ui/plain-link";
+
+const language = Astro.locals.localization.language;
+const { t } = useTranslation(language, ["footer"]);
+---
+
+<footer class="flex flex-col items-center relative px-4 py-8">
+  <Reveal className="container font-normal text-balance text-muted-foreground text-center text-xs sm:text-sm">
+    {(Author.has || Organization.has) && <>{t("footer:created")} </>}
+    {Author.has && (
+      <>
+        <PlainLink dir="ltr" href={Author.url}>
+          {Author.name}
+          {/** The dot inside the link is needed for the "text-balance" to work correctly.  */}
+          {!Organization.has ? "." : null}
+        </PlainLink>
+      </>
+    )}
+    {Author.has && Organization.has && <> {t("footer:at")} </>}
+    {Organization.has && (
+      <>
+        <PlainLink href={Organization.url}>
+          {Organization.name}
+          {/** The dot inside the link is needed for the "text-balance" to work correctly.  */}
+          {"."}
+        </PlainLink>
+      </>
+    )}
+    {OpenSource.has && (
+      <>
+        {" "}
+        {t("footer:source")}{" "}
+        <PlainLink href={OpenSource.url}>
+          {OpenSource.name}
+          {/** The dot inside the link is needed for the "text-balance" to work correctly.  */}
+          {"."}
+        </PlainLink>
+      </>
+    )}
+  </Reveal>
+</footer>

@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "primary": "主要",
+    "projects": "项目",
+    "information": "信息"
+  },
+  "home": { "title": "首页" },
+  "error": {
+    "title": "错误页面",
+    "description": "由于开发模式已启用，您会看到此页面"
+  },
+  "opensource": {
+    "title": "开源",
+    "description": "您可以在这里查看我们组件的源代码"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "description": "用于管理个人财务的服务和应用"
+  },
+  "exfriends": {
+    "title": "Ex-Friends",
+    "description": "一款第一人称叙事类电脑游戏"
+  },
+  "title": "导航",
+  "description": "请选择要前往的位置",
+  "open": "打开导航面板",
+  "close": "关闭"
+}

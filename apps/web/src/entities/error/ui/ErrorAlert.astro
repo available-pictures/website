@@ -1,0 +1,21 @@
+---
+interface Props {
+    error: Error;
+}
+
+import { getI18nResources } from "@/shared/localization";
+import { Alert } from "@available-pictures/ui/alert";
+import ErrorStack from "./ErrorStack";
+
+const language = Astro.locals.localization.language;
+const resources = getI18nResources(["error"], [language]);
+---
+
+<Alert variant="destructive" className="block w-md max-w-full">
+    <ErrorStack
+        resources={resources}
+        lng={language}
+        stack={Astro.props.error.stack}
+        client:visible
+    />
+</Alert>

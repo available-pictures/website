@@ -1,3 +1,6 @@
 {
-  "extends": "@available-pictures/typescript-plugin-config/tsconfig.json"
+  "extends": [
+    "@available-pictures/typescript-plugin-config/tsconfig.react.json",
+    "astro/tsconfigs/strict"
+  ]
 }

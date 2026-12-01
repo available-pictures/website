@@ -1,0 +1,26 @@
+---
+import { cn } from "@available-pictures/ui/lib/utils";
+
+interface Props {
+  compact?: boolean;
+}
+---
+
+<header class="sticky top-0 z-50 w-full pointer-events-none flex justify-center">
+  <div
+    class={cn(
+      "grid relative grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 p-3 w-full",
+      Astro.props.compact && "2xl:container",
+    )}
+  >
+    <div class="flex min-w-0 justify-start pointer-events-auto">
+      <slot name="navigation" />
+    </div>
+    <div class="pointer-events-auto">
+      <slot name="center" />
+    </div>
+    <div class="flex min-w-0 justify-end pointer-events-auto">
+      <slot name="features" />
+    </div>
+  </div>
+</header>

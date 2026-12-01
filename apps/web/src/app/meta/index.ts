@@ -1,0 +1,10 @@
+export { Meta as Debug } from "@/shared/debug";
+export { Meta as Localization } from "@/features/language";
+export { Meta as OpenGraph } from "@/features/opengraph";
+export { Meta as Theme } from "@/features/theme";
+export { default as Anchor } from "./Anchor.astro";
+export { default as Fonts } from "./Fonts.astro";
+export { default as Page } from "./Page.astro";
+export { default as Redirect } from "./Redirect.astro";
+export { default as Site } from "./Site.astro";
+export { default as Reducer } from "./Reducer.astro";
