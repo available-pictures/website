@@ -1,4 +1,3 @@
-```yaml
 name: Publish containers
 
 on:
@@ -151,4 +150,3 @@ jobs:
             npmrc=${{ runner.temp }}/npmrc
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
-```
