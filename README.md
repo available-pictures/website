@@ -67,7 +67,8 @@ npm run preview
 
 The root `docker-compose.yml` starts the web app and the standalone nginx error-page
 service independently. Docker builds need GitHub Packages read access to install the
-workspace dependencies. Set `NPMRC_FILE` to an npm config file containing that
+workspace dependencies. The web service reads environment variables from the optional
+root `.env` file. Set `NPMRC_FILE` to an npm config file containing that
 authentication, then run Compose from the repository root. In PowerShell:
 
 ```sh
