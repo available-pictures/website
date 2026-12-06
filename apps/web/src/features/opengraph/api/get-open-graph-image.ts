@@ -1,12 +1,11 @@
 import { Renderer } from "@takumi-rs/core";
 import { fromJsx } from "@takumi-rs/helpers/jsx";
-import sharp from "sharp";
 
 import { ERROR_PAGE } from "@/entities/route";
 import { Config } from "@/shared/config";
 
 import { getImage } from "../lib/get-image";
-import { DIMENSIONS, OPENGRAPH_JPEG_OPTIONS, LOGO_PATH, RESPONSE_OPTIONS } from "../model";
+import { DIMENSIONS, LOGO_PATH, OPENGRAPH_OPTIONS, RESPONSE_OPTIONS } from "../model";
 import FONTS from "../model/fonts";
 import { Placeholder } from "../ui";
 
@@ -52,8 +51,10 @@ export const getOpenGraphImage: APIRoute = async (context) => {
   const description = context.url.searchParams.get("description") || undefined;
 
   const { node } = await fromJsx(Placeholder({ title, description, logo }));
-  const input = await renderer.render(node, DIMENSIONS);
-  const image = await sharp(Buffer.from(input)).jpeg(OPENGRAPH_JPEG_OPTIONS).toBuffer();
+  const image = await renderer.render(node, {
+    ...DIMENSIONS,
+    ...OPENGRAPH_OPTIONS,
+  });
 
   return new Response(image, RESPONSE_OPTIONS);
 };

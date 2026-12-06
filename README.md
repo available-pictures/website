@@ -8,17 +8,15 @@ The `@available-pictures` scope resolves through `.npmrc` to the GitHub Packages
 
 ```
 .
-|-- apps/
-|   |-- error/                 Standalone static nginx error pages (uses packages/layouts)
-|   └-- web/                   Main website with information
+├─ apps/
+|   ├─ error/                 Standalone static nginx error pages
+|   └─ web/                   Main website with information
 |       |
-|       |-- config/            configurable site data as JSON
-|       |-- public/            static assets
-|       └-- src/               sources
+|       ├─ config/            Configurable site data as JSON
+|       ├─ public/            Static assets
+|       └─ src/               Sources
 |
-|-- packages/                  Shared packages for /apps
-|   └-- layouts/               Reusable page layouts, including the error layout
-└-- ...
+└─ packages/                  Shared packages for /apps
 ```
 
 ## Getting started
@@ -69,10 +67,11 @@ npm run preview
 
 The root `docker-compose.yml` starts the web app and the standalone nginx error-page
 service independently. Docker builds need GitHub Packages read access to install the
-workspace dependencies. Set `NPMRC_FILE` to an npm config file containing that
+workspace dependencies. The web service reads environment variables from the optional
+root `.env` file. Set `NPMRC_FILE` to an npm config file containing that
 authentication, then run Compose from the repository root. In PowerShell:
 
-```powershell
+```sh
 $env:NPMRC_FILE = "$HOME\.npmrc"
 # Optional: override the full Node.js Docker image tag.
 # $env:NODE_VERSION = "26-alpine"
@@ -98,6 +97,8 @@ The GitHub Actions workflow publishes `ghcr.io/available-pictures/website/web` a
 `ghcr.io/available-pictures/website/error` on published releases or manual runs. Every image
 gets `latest` and the version from its own `apps/<service>/package.json`,
 alongside the applicable release, branch, and commit tags.
+Publishing skips an image if its package version tag already exists in GHCR. Set the
+`publish_unchanged_versions` boolean input to `true` on a manual workflow run to publish it anyway.
 The repository's GitHub Actions token must be allowed to read the private npm packages
 and write packages to GitHub Container Registry.
 
