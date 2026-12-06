@@ -1,55 +1,16 @@
 services:
   web:
-    build:
-      context: .
-      dockerfile: apps/web/Dockerfile
-      args:
-        NODE_VERSION: "${NODE_VERSION:-26-alpine}"
-        BUILD_APP_USE_FS: "${BUILD_APP_USE_FS:-true}"
-        BUILD_APP_USE_LLM: "${BUILD_APP_USE_LLM:-true}"
-      secrets:
-        - npmrc
-    environment:
-      BUILD_APP_USE_FS: "${BUILD_APP_USE_FS:-true}"
-      HOST: 0.0.0.0
-      NODE_ENV: production
-      PORT: 30100
-      PUBLIC_APP_PATH: "${PUBLIC_APP_PATH:-}"
-    init: true
+    image: ghcr.io/available-pictures/website/web:latest
+    container_name: pictures-website
+    restart: unless-stopped
+    env_file:
+      - .env
     ports:
       - "${WEB_PORT:-30100}:30100"
-    restart: unless-stopped
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:30100/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))",
-        ]
-      interval: 30s
-      timeout: 5s
-      start_period: 30s
-      retries: 3
 
   error:
-    build:
-      context: .
-      dockerfile: apps/error/Dockerfile
-      args:
-        NODE_VERSION: "${NODE_VERSION:-26-alpine}"
-      secrets:
-        - npmrc
+    image: ghcr.io/available-pictures/website/error:latest
+    container_name: pictures-error
+    restart: unless-stopped
     ports:
       - "${ERROR_PORT:-30150}:30150"
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:30150/healthz"]
-      interval: 30s
-      timeout: 5s
-      start_period: 5s
-      retries: 3
-
-secrets:
-  npmrc:
-    file: "${NPMRC_FILE:?Set NPMRC_FILE to an npm auth file with GitHub Packages access}"
