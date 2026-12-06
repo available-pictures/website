@@ -40,6 +40,7 @@
     "@available-pictures/transition": "^1",
     "@available-pictures/ui": "^0.2",
     "@available-pictures/vite-tailwind-auto-source": "^1",
+    "@img/sharp-wasm32": "^0.35",
     "@takumi-rs/core": "^2",
     "astro": "^7",
     "lucide-react": "^1.85",

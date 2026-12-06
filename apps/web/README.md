@@ -45,6 +45,8 @@ Set `BUILD_APP_USE_FS` and `BUILD_APP_USE_LLM` for the build. `PORT` and
 The root `docker-compose.yml` builds and runs this app as the `web` service.
 See the repository [Docker instructions](../../README.md#run-the-applications-with-docker-compose)
 for GitHub Packages authentication, ports, and commands.
+The `sharp` and `@img/sharp-wasm32` versions are pinned together so image generation can
+fall back to WebAssembly on Linux x64 CPUs that do not support x86-64-v2.
 
 ## Configuration
 
