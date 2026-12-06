@@ -1,4 +1,4 @@
-name: Repository publish containers
+name: Repository Publish
 
 on:
   release:
