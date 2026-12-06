@@ -21,7 +21,7 @@ ENV BUILD_APP_USE_FS=${BUILD_APP_USE_FS} \
 # https://github.com/npm/cli/issues/4828
 RUN rm -rf node_modules package-lock.json
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm install
-RUN npm run build --workspace @available-pictures/website
+RUN npm run build --workspace @available-pictures/web
 
 # ---------- DEPS: runtime dependencies separate image ----------
 FROM node:${NODE_VERSION} AS deps
