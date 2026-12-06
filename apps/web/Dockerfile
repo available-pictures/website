@@ -26,6 +26,10 @@ RUN npm run build --workspace @available-pictures/website
 # ---------- DEPS: runtime dependencies separate image ----------
 FROM node:${NODE_VERSION} AS deps
 
+WORKDIR /workspace
+
+COPY . .
+
 # https://github.com/npm/cli/issues/4828
 RUN rm -rf node_modules apps/web/node_modules package-lock.json
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true \
