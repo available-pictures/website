@@ -97,6 +97,8 @@ The GitHub Actions workflow publishes `ghcr.io/available-pictures/website/web` a
 `ghcr.io/available-pictures/website/error` on published releases or manual runs. Every image
 gets `latest` and the version from its own `apps/<service>/package.json`,
 alongside the applicable release, branch, and commit tags.
+Publishing skips an image if its package version tag already exists in GHCR. Set the
+`publish_unchanged_versions` boolean input to `true` on a manual workflow run to publish it anyway.
 The repository's GitHub Actions token must be allowed to read the private npm packages
 and write packages to GitHub Container Registry.
 
