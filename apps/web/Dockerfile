@@ -28,6 +28,8 @@ FROM node:${NODE_VERSION} AS deps
 
 WORKDIR /workspace
 
+RUN npm install --global 'npm@^12.0.0'
+
 COPY . .
 
 # https://github.com/npm/cli/issues/4828
