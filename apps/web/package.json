@@ -50,8 +50,7 @@
     "react-device-detect": "^2",
     "react-dom": "^19",
     "rooks": "^9",
-    "satori": "^0.64",
-    "sharp": "^0.35"
+    "satori": "^0.64"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9",
