@@ -1,7 +1,7 @@
 services:
   web:
     image: ghcr.io/available-pictures/website/web:latest
-    container_name: pictures-website
+    container_name: pictures-web
     restart: unless-stopped
     env_file:
       - .env

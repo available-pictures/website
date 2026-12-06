@@ -1,4 +1,4 @@
-# @available-pictures/website
+# @available-pictures/web
 
 An organization website.
 
@@ -8,10 +8,10 @@ See [README.md](../../README.md)
 
 ### Deployment
 
-Build the web workspace from the repository root:
+Build from the repository root:
 
 ```sh
-npm run build --workspace @available-pictures/website
+npm run build --workspace @available-pictures/web
 ```
 
 The standalone Node server entry point is `apps/web/dist/server/entry.mjs`. Deploy the

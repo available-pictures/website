@@ -8,17 +8,15 @@ The `@available-pictures` scope resolves through `.npmrc` to the GitHub Packages
 
 ```
 .
-|-- apps/
-|   |-- error/                 Standalone static nginx error pages (uses packages/layouts)
-|   └-- web/                   Main website with information
+├─ apps/
+|   ├─ error/                 Standalone static nginx error pages
+|   └─ web/                   Main website with information
 |       |
-|       |-- config/            configurable site data as JSON
-|       |-- public/            static assets
-|       └-- src/               sources
+|       ├─ config/            Configurable site data as JSON
+|       ├─ public/            Static assets
+|       └─ src/               Sources
 |
-|-- packages/                  Shared packages for /apps
-|   └-- layouts/               Reusable page layouts, including the error layout
-└-- ...
+└─ packages/                  Shared packages for /apps
 ```
 
 ## Getting started
@@ -72,7 +70,7 @@ service independently. Docker builds need GitHub Packages read access to install
 workspace dependencies. Set `NPMRC_FILE` to an npm config file containing that
 authentication, then run Compose from the repository root. In PowerShell:
 
-```powershell
+```sh
 $env:NPMRC_FILE = "$HOME\.npmrc"
 # Optional: override the full Node.js Docker image tag.
 # $env:NODE_VERSION = "26-alpine"
