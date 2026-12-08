@@ -1,15 +1,16 @@
 ---
 interface Props extends Omit<ComponentProps<typeof Announcement>, "data"> {}
 
-import type { ComponentProps } from "astro/types";
 import { Announcement } from "@packages/ui/announcement";
-import { useTranslation } from "@/shared/localization";
+
 import { Config } from "@/shared/config";
+import { useTranslation } from "@/shared/localization";
+
 import { ANNOUNCEMENT_CONFIG_FILE, type AnnouncementModel } from "../model";
 
-const announcement = await Config.read<AnnouncementModel>(
-  ANNOUNCEMENT_CONFIG_FILE,
-);
+import type { ComponentProps } from "astro/types";
+
+const announcement = await Config.read<AnnouncementModel>(ANNOUNCEMENT_CONFIG_FILE);
 const language = Astro.locals.localization.language;
 const { t } = useTranslation(language);
 
@@ -17,9 +18,7 @@ const data = announcement
   ? {
       ...announcement,
       title: t(announcement.title),
-      description: announcement.description
-        ? t(announcement.description)
-        : undefined,
+      description: announcement.description ? t(announcement.description) : undefined,
       actions: announcement.actions
         ?.filter((action) => action.url)
         ?.map((action) => ({

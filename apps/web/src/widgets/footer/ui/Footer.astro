@@ -10,38 +10,43 @@ import { Reveal } from "@/features/reveal";
 import { useTranslation } from "@/shared/localization";
 import { PlainLink } from "@/shared/ui/plain-link";
 
+const [author, openSource, organization] = await Promise.all([
+  Author.current,
+  OpenSource.current,
+  Organization.current,
+]);
 const language = Astro.locals.localization.language;
 const { t } = useTranslation(language, ["footer"]);
 ---
 
 <footer class="flex flex-col items-center relative px-4 py-8">
   <Reveal className="container font-normal text-balance text-muted-foreground text-center text-xs sm:text-sm">
-    {(Author.has || Organization.has) && <>{t("footer:created")} </>}
-    {Author.has && (
+    {(author.has || organization.has) && <>{t("footer:created")} </>}
+    {author.has && (
       <>
-        <PlainLink dir="ltr" href={Author.url}>
-          {Author.name}
+        <PlainLink dir="ltr" href={author.url}>
+          {author.name}
           {/** The dot inside the link is needed for the "text-balance" to work correctly.  */}
-          {!Organization.has ? "." : null}
+          {!organization.has ? "." : null}
         </PlainLink>
       </>
     )}
-    {Author.has && Organization.has && <> {t("footer:at")} </>}
-    {Organization.has && (
+    {author.has && organization.has && <> {t("footer:at")} </>}
+    {organization.has && (
       <>
-        <PlainLink href={Organization.url}>
-          {Organization.name}
+        <PlainLink href={organization.url}>
+          {organization.name}
           {/** The dot inside the link is needed for the "text-balance" to work correctly.  */}
           {"."}
         </PlainLink>
       </>
     )}
-    {OpenSource.has && (
+    {openSource.has && (
       <>
         {" "}
         {t("footer:source")}{" "}
-        <PlainLink href={OpenSource.url}>
-          {OpenSource.name}
+        <PlainLink href={openSource.url}>
+          {openSource.name}
           {/** The dot inside the link is needed for the "text-balance" to work correctly.  */}
           {"."}
         </PlainLink>

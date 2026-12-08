@@ -2,7 +2,7 @@
 import { RenderBy } from "../render";
 
 interface Props extends React.ComponentProps<typeof Magnetic> {
-    enabled?: boolean;
+  enabled?: boolean;
 }
 
 import { Magnetic } from "./Magnetic";
@@ -11,16 +11,16 @@ const { enabled = true, ...props } = Astro.props;
 ---
 
 {enabled ? (
-    <>
-        <RenderBy desktop>
-            <Magnetic {...props} client:visible>
-                <slot />
-            </Magnetic>
-        </RenderBy>
-        <RenderBy mobile>
-            <slot />
-        </RenderBy>
-    </>
+  <>
+    <RenderBy desktop>
+      <Magnetic {...props} client:visible>
+        <slot />
+      </Magnetic>
+    </RenderBy>
+    <RenderBy mobile>
+      <slot />
+    </RenderBy>
+  </>
 ) : (
-    <slot />
+  <slot />
 )}

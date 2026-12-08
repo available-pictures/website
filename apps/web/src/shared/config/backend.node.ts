@@ -27,10 +27,37 @@ export const CONFIG_LOGGER = createBackendLogger("config", "node", "read");
 export class NodeConfigReader implements ConfigReader {
   #path = CONFIG_DIRNAME_PATH;
   #cache = new Map<string, CacheEntry>();
+  #processed = new Map<string, Promise<unknown>>();
 
-  public async read<T>(filePath: string, _options: {} = {}): Promise<T | undefined> {
-    const fs = await import("node:fs/promises");
+  public read<T>(filePath: string, _options: {} = {}): Promise<T | undefined> {
     const file = path.join(this.#path, filePath);
+    const processed = this.#processed.get(file);
+
+    if (processed) {
+      return processed as Promise<T | undefined>;
+    }
+
+    const promise = this.#get<T>(filePath, file);
+    this.#processed.set(file, promise);
+
+    void promise.then(
+      () => {
+        if (this.#processed.get(file) === promise) {
+          this.#processed.delete(file);
+        }
+      },
+      () => {
+        if (this.#processed.get(file) === promise) {
+          this.#processed.delete(file);
+        }
+      },
+    );
+
+    return promise;
+  }
+
+  async #get<T>(filePath: string, file: string): Promise<T | undefined> {
+    const fs = await import("node:fs/promises");
 
     let stats: Stats;
 

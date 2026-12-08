@@ -1,10 +1,11 @@
 ---
 import type * as React from "react";
+
 import { DefaultLayout } from "@/app/layouts/default";
 
 interface Props extends React.ComponentProps<typeof DefaultLayout> {}
 ---
 
 <DefaultLayout header announcement {...Astro.props}>
-    <slot />
+  <slot />
 </DefaultLayout>

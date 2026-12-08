@@ -1,16 +1,17 @@
 ---
-import type { ComponentProps } from "astro/types";
 import { Header } from "@packages/ui/header";
-import Navigation from "./Navigation.astro";
-import Features from "./Features.astro";
 
-interface Props
-    extends ComponentProps<typeof Features>, ComponentProps<typeof Navigation> {
-    compact?: boolean;
+import Features from "./Features.astro";
+import Navigation from "./Navigation.astro";
+
+import type { ComponentProps } from "astro/types";
+
+interface Props extends ComponentProps<typeof Features>, ComponentProps<typeof Navigation> {
+  compact?: boolean;
 }
 ---
 
 <Header compact={Astro.props.compact}>
-    <Navigation slot="navigation" anchors={Astro.props.anchors} />
-    <Features slot="features" features={Astro.props.features} />
+  <Navigation slot="navigation" anchors={Astro.props.anchors} />
+  <Features slot="features" features={Astro.props.features} />
 </Header>

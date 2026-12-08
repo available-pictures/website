@@ -1,5 +1,6 @@
 ---
 import { Separator } from "@available-pictures/ui/separator";
+
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
 interface Props {
@@ -12,9 +13,7 @@ interface Props {
     <div class="flex items-center gap-2 pointer-events-auto bg-background/50 backdrop-blur rounded-lg">
       {Astro.props.components.map((Component, index) => (
         <>
-          {index > 0 && (
-            <Separator orientation="vertical" className="h-4 my-auto" />
-          )}
+          {index > 0 && <Separator orientation="vertical" className="h-4 my-auto" />}
           <Component />
         </>
       ))}

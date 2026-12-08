@@ -1,25 +1,27 @@
 ---
 interface Props {
-    status: number;
-    error?: unknown;
+  status: number;
+  error?: unknown;
 }
 
 import "@/app/styles/error.css";
-import { ArrowLeft } from "lucide-react";
-import { Magnetic } from "@packages/ui/magnetic";
 import { ErrorPage, ErrorBack } from "@packages/layouts/error";
+import { Magnetic } from "@packages/ui/magnetic";
+import { ArrowLeft } from "lucide-react";
+
 import { DocumentLayout } from "@/app/layouts/document";
-import { useTranslation, type LocaleKey } from "@/shared/localization";
-import { canShowBackButton } from "../lib";
 import { ErrorAlert } from "@/entities/error";
+import { useTranslation, type LocaleKey } from "@/shared/localization";
+
+import { canShowBackButton } from "../lib";
 
 const language = Astro.locals.localization.language;
 const { t } = useTranslation(language, ["error"]);
 
 const errors: Record<number, LocaleKey> = {
-    404: "error:404",
-    500: "error:500",
-    503: "error:503",
+  404: "error:404",
+  500: "error:500",
+  503: "error:503",
 };
 
 const status = Astro.props.status;
@@ -28,23 +30,19 @@ const showBackButton = canShowBackButton(status);
 ---
 
 <DocumentLayout title="error:title" description={description}>
-    <ErrorPage>
-        <Fragment slot="title">{t("error:title")}</Fragment>
-        <Fragment slot="description">{t(description)}</Fragment>
-        {Astro.props.error instanceof Error ? (
-            <ErrorAlert slot="details" error={Astro.props.error} />
-        ) : null}
-        {showBackButton ? (
-            <Magnetic className="w-full h-fit" slot="footer">
-                <ErrorBack>
-                    <ArrowLeft
-                        slot="icon"
-                        className="rtl:rotate-180"
-                        data-icon="inline-start"
-                    />
-                    <Fragment slot="label">{t("error:return")}</Fragment>
-                </ErrorBack>
-            </Magnetic>
-        ) : null}
-    </ErrorPage>
+  <ErrorPage>
+    <Fragment slot="title">{t("error:title")}</Fragment>
+    <Fragment slot="description">{t(description)}</Fragment>
+    {Astro.props.error instanceof Error ? (
+      <ErrorAlert slot="details" error={Astro.props.error} />
+    ) : null}
+    {showBackButton ? (
+      <Magnetic className="w-full h-fit" slot="footer">
+        <ErrorBack>
+          <ArrowLeft slot="icon" className="rtl:rotate-180" data-icon="inline-start" />
+          <Fragment slot="label">{t("error:return")}</Fragment>
+        </ErrorBack>
+      </Magnetic>
+    ) : null}
+  </ErrorPage>
 </DocumentLayout>

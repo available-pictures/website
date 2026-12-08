@@ -1,17 +1,15 @@
 ---
 interface Props
-    extends
-        ComponentProps<typeof Badge>,
-        Omit<
-            PolymorphicProps<"a", "a">,
-            keyof ComponentProps<typeof Badge> | "as" | "to"
-        > {}
+  extends
+    ComponentProps<typeof Badge>,
+    Omit<PolymorphicProps<"a", "a">, keyof ComponentProps<typeof Badge> | "as" | "to"> {}
 
-import { Polymorphic, type PolymorphicProps } from "@packages/ui/polymorphic";
-import { Badge } from "@available-pictures/ui/badge";
 import type { ComponentProps } from "react";
+
+import { Badge } from "@available-pictures/ui/badge";
+import { Polymorphic, type PolymorphicProps } from "@packages/ui/polymorphic";
 ---
 
 <Polymorphic {...Astro.props} as={Astro.props.href ? "a" : "span"} to={Badge}>
-    <slot />
+  <slot />
 </Polymorphic>

@@ -1,28 +1,23 @@
 ---
 import { Config } from "@/shared/config";
 import { LANGUAGE_PARAMS } from "@/shared/localization";
+
 import { generateAlternateLanguageLink } from "../lib";
 
 const { requests } = await Config.main();
 ---
 
 <!-- Localization -->
-<link
+<link rel="alternate" hreflang="x-default" href={Astro.url.origin + Astro.url.pathname} />
+{Object.keys(LANGUAGE_PARAMS).map((target) => (
+  <link
     rel="alternate"
-    hreflang="x-default"
-    href={Astro.url.origin + Astro.url.pathname}
-/>
-{
-    Object.keys(LANGUAGE_PARAMS).map((target) => (
-        <link
-            rel="alternate"
-            hreflang={target}
-            href={
-                requests?.language
-                    ? generateAlternateLanguageLink(Astro.url, target)
-                    : `${Astro.url.origin}${Astro.url.pathname.replace(/\/$/, "")}`
-            }
-        />
-    ))
-}
+    hreflang={target}
+    href={
+      requests?.language
+        ? generateAlternateLanguageLink(Astro.url, target)
+        : `${Astro.url.origin}${Astro.url.pathname.replace(/\/$/, "")}`
+    }
+  />
+))}
 <!-- End Localization -->

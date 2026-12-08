@@ -1,10 +1,11 @@
 ---
 import "@/app/styles/index.css";
+import { Logo } from "@packages/branding/logo";
 
 import { PageLayout } from "@/app/layouts/page";
-import { Logo } from "@packages/branding/logo";
-import HomeHero from "./HomeHero.astro";
 import { Reveal } from "@/features/reveal";
+
+import HomeHero from "./HomeHero.astro";
 
 const initialLightTheme = Astro.locals.theme !== "dark";
 ---

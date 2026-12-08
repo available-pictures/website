@@ -1,22 +1,16 @@
 ---
 interface Props {
-    title: LocaleKey;
-    description?: LocaleKey;
+  title: LocaleKey;
+  description?: LocaleKey;
 }
 
 import { convertLanguageCodeToOpenGraph } from "@packages/localization/backend";
-import {
-    LANGUAGE_PARAMS,
-    useTranslation,
-    type LocaleKey,
-} from "@/shared/localization";
+
 import { Config } from "@/shared/config";
-import {
-    DIMENSIONS,
-    getAvailableOpengraphLanguage,
-    RESPONSE_OPTIONS,
-} from "../model";
+import { LANGUAGE_PARAMS, useTranslation, type LocaleKey } from "@/shared/localization";
+
 import { generateOpenGraphFullLink } from "../lib";
+import { DIMENSIONS, getAvailableOpengraphLanguage, RESPONSE_OPTIONS } from "../model";
 
 const { title, description } = Astro.props;
 
@@ -31,48 +25,31 @@ const { requests, ...config } = await Config.main();
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url.origin + Astro.url.pathname} />
 {config.title ? <meta property="og:site_name" content={config.title} /> : null}
-{
-    requests?.og ? (
-        <>
-            <meta
-                property="og:image"
-                content={generateOpenGraphFullLink(
-                    {
-                        title: t(title, { lng: openGraphLng }),
-                        description: description
-                            ? t(description, { lng: openGraphLng })
-                            : undefined,
-                    },
-                    Astro.url,
-                )}
-            />
-            <meta
-                property="og:image:type"
-                content={RESPONSE_OPTIONS.headers["Content-Type"]}
-            />
-            <meta
-                property="og:image:width"
-                content={String(DIMENSIONS.width)}
-            />
-            <meta
-                property="og:image:height"
-                content={String(DIMENSIONS.height)}
-            />
-        </>
-    ) : null
-}
+{requests?.og ? (
+  <>
+    <meta
+      property="og:image"
+      content={generateOpenGraphFullLink(
+        {
+          title: t(title, { lng: openGraphLng }),
+          description: description ? t(description, { lng: openGraphLng }) : undefined,
+        },
+        Astro.url,
+      )}
+    />
+    <meta property="og:image:type" content={RESPONSE_OPTIONS.headers["Content-Type"]} />
+    <meta property="og:image:width" content={String(DIMENSIONS.width)} />
+    <meta property="og:image:height" content={String(DIMENSIONS.height)} />
+  </>
+) : null}
 <meta property="og:title" content={title} />
 {description ? <meta property="og:description" content={description} /> : null}
-{
-    Object.entries(LANGUAGE_PARAMS)
-        .sort(([target]) => (language === target ? -1 : 1))
-        .map(([target, { code }]) => (
-            <meta
-                property={
-                    language === target ? "og:locale" : "og:locale:alternate"
-                }
-                content={convertLanguageCodeToOpenGraph(code)}
-            />
-        ))
-}
+{Object.entries(LANGUAGE_PARAMS)
+  .sort(([target]) => (language === target ? -1 : 1))
+  .map(([target, { code }]) => (
+    <meta
+      property={language === target ? "og:locale" : "og:locale:alternate"}
+      content={convertLanguageCodeToOpenGraph(code)}
+    />
+  ))}
 <!-- End OpenGraph -->

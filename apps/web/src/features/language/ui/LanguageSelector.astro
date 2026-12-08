@@ -1,7 +1,7 @@
 ---
 interface Props extends Omit<
-    React.ComponentProps<typeof LanguageSelectorReact>,
-    "language" | "languages" | "systemLanguage" | "stylesheets" | "cookies" | "lng" | "resources"
+  React.ComponentProps<typeof LanguageSelectorReact>,
+  "language" | "languages" | "systemLanguage" | "stylesheets" | "cookies" | "lng" | "resources"
 > {}
 
 import type * as React from "react";
@@ -9,10 +9,10 @@ import type * as React from "react";
 import arabicCss from "@/app/styles/fonts/arabic.css?url";
 import chineseCss from "@/app/styles/fonts/chinese.css?url";
 import japaneseCss from "@/app/styles/fonts/japanese.css?url";
-
-import { DEFAULT_LANGUAGES, getI18nResources, LANGUAGES } from "@/shared/localization";
-import { COOKIE_NAMES } from "@/shared/lib/cookie.constants";
 import { Config } from "@/shared/config";
+import { COOKIE_NAMES } from "@/shared/lib/cookie.constants";
+import { DEFAULT_LANGUAGES, getI18nResources, LANGUAGES } from "@/shared/localization";
+
 import { LanguageSelector as LanguageSelectorReact } from "./LanguageSelector";
 
 const { cookies } = await Config.main();
@@ -20,21 +20,21 @@ const { cookies } = await Config.main();
 const stylesheets = [arabicCss, chineseCss, japaneseCss];
 
 const language = Astro.cookies.get(COOKIE_NAMES.LOCALIZATION.USER_LANGUAGE)
-    ? Astro.locals.localization.language
-    : DEFAULT_LANGUAGES.SYSTEM;
+  ? Astro.locals.localization.language
+  : DEFAULT_LANGUAGES.SYSTEM;
 
 const lng = Astro.locals.localization.language;
 const resources = getI18nResources(["locale"], LANGUAGES);
 ---
 
 <LanguageSelectorReact
-    client:visible
-    {...Astro.props}
-    cookies={cookies}
-    language={language}
-    languages={LANGUAGES}
-    systemLanguage={DEFAULT_LANGUAGES.SYSTEM}
-    stylesheets={stylesheets}
-    lng={lng}
-    resources={resources}
+  client:visible
+  {...Astro.props}
+  cookies={cookies}
+  language={language}
+  languages={LANGUAGES}
+  systemLanguage={DEFAULT_LANGUAGES.SYSTEM}
+  stylesheets={stylesheets}
+  lng={lng}
+  resources={resources}
 />

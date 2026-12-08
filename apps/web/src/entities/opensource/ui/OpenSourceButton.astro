@@ -1,12 +1,14 @@
 ---
 interface Props extends Omit<
-    React.ComponentProps<typeof OpenSourceButtonReact>,
-    "description" | "lng" | "resources" | "url"
+  React.ComponentProps<typeof OpenSourceButtonReact>,
+  "description" | "lng" | "resources" | "url"
 > {}
 
 import type * as React from "react";
-import { OpenSource } from "../lib";
+
 import { getI18nResources } from "@/shared/localization";
+
+import { OpenSource } from "../lib";
 import { OpenSourceButton as OpenSourceButtonReact } from "./OpenSourceButton";
 
 const openSource = await OpenSource.current;
@@ -14,14 +16,12 @@ const language = Astro.locals.localization.language;
 const resources = getI18nResources(["navigation"], [language]);
 ---
 
-{
-  openSource.has ? (
-    <OpenSourceButtonReact
-      {...Astro.props}
-      description={openSource.description}
-      url={openSource.url}
-      resources={resources}
-      lng={language}
-    />
-  ) : null
-}
+{openSource.has ? (
+  <OpenSourceButtonReact
+    {...Astro.props}
+    description={openSource.description}
+    url={openSource.url}
+    resources={resources}
+    lng={language}
+  />
+) : null}

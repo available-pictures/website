@@ -1,29 +1,26 @@
 ---
-interface Props extends Pick<
-    React.ComponentProps<typeof NavigationReact>["anchors"],
-    "anchors"
-> {}
+interface Props extends Pick<React.ComponentProps<typeof NavigationReact>["anchors"], "anchors"> {}
 
 import { CATEGORIES, Routing } from "@/entities/route";
-import { Navigation as NavigationReact } from "./Navigation";
 import { getI18nResources } from "@/shared/localization";
+
+import { Navigation as NavigationReact } from "./Navigation";
 
 const language = Astro.locals.localization.language;
 
+await Routing.update();
+
 const drawer: React.ComponentProps<typeof NavigationReact>["drawer"] = {
-    routes: Routing.get(),
-    lng: language,
-    defaultValue: Astro.url.pathname,
-    resources: getI18nResources(["navigation", "drawer"], [language]),
+  routes: Routing.get(),
+  lng: language,
+  defaultValue: Astro.url.pathname,
+  resources: getI18nResources(["navigation", "drawer"], [language]),
 };
 
 const anchors: React.ComponentProps<typeof NavigationReact>["anchors"] = {
-    anchors: [
-        ...Routing.get(CATEGORIES.PRIMARY),
-        ...(Astro.props.anchors ?? []),
-    ],
-    lng: language,
-    resources: getI18nResources(["navigation"], [language]),
+  anchors: [...Routing.get(CATEGORIES.PRIMARY), ...(Astro.props.anchors ?? [])],
+  lng: language,
+  resources: getI18nResources(["navigation"], [language]),
 };
 ---
 

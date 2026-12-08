@@ -4,8 +4,8 @@ interface Props {
   description?: LocaleKey;
 }
 
-import { Debug, getPackageName } from "@/shared/debug";
 import { Config } from "@/shared/config";
+import { Debug, getPackageName } from "@/shared/debug";
 import { useTranslation, type LocaleKey } from "@/shared/localization";
 
 const pkgTitle = import.meta.env.DEV ? await getPackageName() : null;
@@ -15,11 +15,7 @@ const config = await Config.main();
 const language = Astro.locals.localization.language;
 const { t } = useTranslation(language);
 
-const title = [
-  t(Astro.props.title),
-  config.title,
-  Debug.enabled ? pkgTitle : null,
-]
+const title = [t(Astro.props.title), config.title, Debug.enabled ? pkgTitle : null]
   .filter(Boolean)
   .join(" - ");
 

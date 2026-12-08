@@ -1,20 +1,18 @@
 ---
-import { ArrowRight } from "lucide-react";
-import { useTranslation } from "@/shared/localization";
-import {
-    PageHero,
-    PageHeroHeading,
-    PageHeroDescription,
-    PageActions,
-} from "@/shared/ui/page-hero";
 import { Magnetic } from "@packages/ui/magnetic";
-import { Reveal } from "@/features/reveal";
-import HeroSpotlight from "@/widgets/hero/ui/HeroSpotlight.astro";
-import { Config } from "@/shared/config";
-import type { SpotlightModel } from "@/widgets/hero";
+import { ArrowRight } from "lucide-react";
+
 import { Mailto, type EmailModel } from "@/entities/email";
+import { Reveal } from "@/features/reveal";
+import { Config } from "@/shared/config";
+import { useTranslation } from "@/shared/localization";
+import { PageHero, PageHeroHeading, PageHeroDescription, PageActions } from "@/shared/ui/page-hero";
+import HeroSpotlight from "@/widgets/hero/ui/HeroSpotlight.astro";
+
 import { SPOTLIGHT_CONFIG_FILE } from "../model";
 import { EMAIL_CONFIG_FILE } from "../model";
+
+import type { SpotlightModel } from "@/widgets/hero";
 
 const spotlight = await Config.read<SpotlightModel>(SPOTLIGHT_CONFIG_FILE);
 const email = await Config.read<EmailModel>(EMAIL_CONFIG_FILE);
@@ -24,36 +22,31 @@ const { t } = useTranslation(language, ["home"]);
 ---
 
 <PageHero>
-    {spotlight?.enabled ? (
-        <Reveal>
-            <HeroSpotlight data-llms-ignore href={spotlight.url}>
-                {t(spotlight.label)}
-                {spotlight.url ? (
-                    <ArrowRight
-                        data-icon="inline-end"
-                        className="rtl:rotate-180"
-                    />
-                ) : null}
-            </HeroSpotlight>
-        </Reveal>
-    ) : null}
-
+  {spotlight?.enabled ? (
     <Reveal>
-        <PageHeroHeading>{t("home:title")}</PageHeroHeading>
+      <HeroSpotlight data-llms-ignore href={spotlight.url}>
+        {t(spotlight.label)}
+        {spotlight.url ? <ArrowRight data-icon="inline-end" className="rtl:rotate-180" /> : null}
+      </HeroSpotlight>
     </Reveal>
-    <Reveal>
-        <PageHeroDescription>{t("home:description")}</PageHeroDescription>
-    </Reveal>
+  ) : null}
 
-    {email?.enabled ? (
-        <Reveal>
-            <PageActions>
-                <Magnetic>
-                    <Mailto data-llms-ignore size="lg" email={email.address}>
-                        {t("home:contact")}
-                    </Mailto>
-                </Magnetic>
-            </PageActions>
-        </Reveal>
-    ) : null}
+  <Reveal>
+    <PageHeroHeading>{t("home:title")}</PageHeroHeading>
+  </Reveal>
+  <Reveal>
+    <PageHeroDescription>{t("home:description")}</PageHeroDescription>
+  </Reveal>
+
+  {email?.enabled ? (
+    <Reveal>
+      <PageActions>
+        <Magnetic>
+          <Mailto data-llms-ignore size="lg" email={email.address}>
+            {t("home:contact")}
+          </Mailto>
+        </Magnetic>
+      </PageActions>
+    </Reveal>
+  ) : null}
 </PageHero>

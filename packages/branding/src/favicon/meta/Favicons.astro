@@ -1,9 +1,10 @@
 ---
 type Props = FaviconValues & {
-    theme: ThemeValue;
+  theme: ThemeValue;
 };
 
 import { resolveFaviconHref, type FaviconValues } from "../model";
+
 import type { ThemeValue } from "@packages/theme";
 
 const { theme, system, light, dark } = Astro.props;
@@ -11,47 +12,41 @@ const href = resolveFaviconHref(theme, Astro.props);
 ---
 
 <link
-    id="favicon"
-    rel="icon"
-    type="image/svg+xml"
-    href={href}
-    data-system={system}
-    data-light={light}
-    data-dark={dark}
+  id="favicon"
+  rel="icon"
+  type="image/svg+xml"
+  href={href}
+  data-system={system}
+  data-light={light}
+  data-dark={dark}
 />
 
 <script>
-    import { FaviconError, bindFaviconThemeListener } from "./favicons";
+  import { FaviconError, bindFaviconThemeListener } from "./favicons";
 
-    const id = "favicon";
-    const favicon = document.getElementById(id);
+  const id = "favicon";
+  const favicon = document.getElementById(id);
 
-    if (!(favicon instanceof HTMLElement)) {
-        throw new FaviconError(`Can not find favicon with id "${id}".`);
-    }
+  if (!(favicon instanceof HTMLElement)) {
+    throw new FaviconError(`Can not find favicon with id "${id}".`);
+  }
 
-    if (!favicon.dataset.system) {
-        throw new FaviconError(
-            "Does not contains url for system-themed favicon.",
-        );
-    }
+  if (!favicon.dataset.system) {
+    throw new FaviconError("Does not contains url for system-themed favicon.");
+  }
 
-    if (!favicon.dataset.light) {
-        throw new FaviconError(
-            "Does not contains url for light-themed favicon.",
-        );
-    }
+  if (!favicon.dataset.light) {
+    throw new FaviconError("Does not contains url for light-themed favicon.");
+  }
 
-    if (!favicon.dataset.dark) {
-        throw new FaviconError(
-            "Does not contains url for dark-themed favicon.",
-        );
-    }
+  if (!favicon.dataset.dark) {
+    throw new FaviconError("Does not contains url for dark-themed favicon.");
+  }
 
-    bindFaviconThemeListener({
-        id: favicon.id,
-        system: favicon.dataset.system,
-        light: favicon.dataset.light,
-        dark: favicon.dataset.dark,
-    });
+  bindFaviconThemeListener({
+    id: favicon.id,
+    system: favicon.dataset.system,
+    light: favicon.dataset.light,
+    dark: favicon.dataset.dark,
+  });
 </script>

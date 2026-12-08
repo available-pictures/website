@@ -1,19 +1,18 @@
 ---
 import { Debug } from "../debug";
-
 ---
 
-{Debug.enabled ? 
-<>
-  <!-- Development -->
-  <script>
-    // Development-only: the bootstrap needs `@packages/development` and `package.json`. In a
-    // production build the guard is statically false, so the import is dropped and neither module
-    // is bundled.
-    if (import.meta.env.DEV) {
-      void import("../_dev-client");
-    }
-  </script>
-  <!-- End Development -->
-</>
-: null }
+{Debug.enabled ? (
+  <>
+    <!-- Development -->
+    <script>
+      // Development-only: the bootstrap needs `@packages/development` and `package.json`. In a
+      // production build the guard is statically false, so the import is dropped and neither module
+      // is bundled.
+      if (import.meta.env.DEV) {
+        void import("../_dev-client");
+      }
+    </script>
+    <!-- End Development -->
+  </>
+) : null}

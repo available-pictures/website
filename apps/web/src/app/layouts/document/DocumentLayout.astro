@@ -3,9 +3,10 @@ import type { ComponentProps } from "astro/types";
 
 interface Props extends ComponentProps<typeof Page & typeof OpenGraph> {}
 
-import { ClientRouter } from "astro:transitions";
-import { I18nextProvider } from "@packages/localization/frontend";
 import { DirectionProvider } from "@available-pictures/ui/direction";
+import { I18nextProvider } from "@packages/localization/frontend";
+import { ClientRouter } from "astro:transitions";
+
 import {
   Anchor,
   Debug,

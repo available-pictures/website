@@ -5,9 +5,11 @@ interface Props extends Omit<
 > {}
 
 import type * as React from "react";
-import { getI18nResources, LANGUAGES } from "@/shared/localization";
-import { ThemeSelector as ThemeSelectorReact } from "./ThemeSelector";
+
 import { Config } from "@/shared/config";
+import { getI18nResources, LANGUAGES } from "@/shared/localization";
+
+import { ThemeSelector as ThemeSelectorReact } from "./ThemeSelector";
 
 const { cookies } = await Config.main();
 

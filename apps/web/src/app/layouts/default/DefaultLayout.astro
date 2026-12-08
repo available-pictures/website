@@ -1,41 +1,38 @@
 ---
-import type { ComponentProps } from "astro/types";
+import { DocumentLayout } from "@/app/layouts/document";
+import { Announcement } from "@/widgets/announcement";
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
-import { Announcement } from "@/widgets/announcement";
-import { DocumentLayout } from "@/app/layouts/document";
+
+import type { ComponentProps } from "astro/types";
 
 interface Props extends ComponentProps<typeof DocumentLayout> {
-    announcement?: boolean | ComponentProps<typeof Announcement>;
-    header?: boolean | ComponentProps<typeof Header>;
-    footer?: boolean | ComponentProps<typeof Footer>;
-    compact?: boolean;
+  announcement?: boolean | ComponentProps<typeof Announcement>;
+  header?: boolean | ComponentProps<typeof Header>;
+  footer?: boolean | ComponentProps<typeof Footer>;
+  compact?: boolean;
 }
 
 const { announcement, header, footer, compact, ...props } = Astro.props;
 
 const components = {
-    ...(typeof announcement === "object"
-        ? { announcement: { compact, ...announcement } }
-        : { announcement: { compact } }),
-    ...(typeof header === "object"
-        ? { header: { compact, ...header } }
-        : { header: { compact } }),
-    ...(typeof footer === "object"
-        ? { footer: { compact, ...footer } }
-        : { footer: { compact } }),
+  ...(typeof announcement === "object"
+    ? { announcement: { compact, ...announcement } }
+    : { announcement: { compact } }),
+  ...(typeof header === "object" ? { header: { compact, ...header } } : { header: { compact } }),
+  ...(typeof footer === "object" ? { footer: { compact, ...footer } } : { footer: { compact } }),
 };
 ---
 
 <DocumentLayout {...props}>
-    <div class="min-h-svh flex flex-col">
-        {announcement ? <Announcement {...components.announcement} /> : null}
-        <div class="flex flex-col bg-background bg-background flex-1 min-h-0">
-            {header ? <Header {...components.header} /> : null}
-            <main class="my-auto relative">
-                <slot />
-            </main>
-            {footer ? <Footer {...components.footer} /> : null}
-        </div>
+  <div class="min-h-svh flex flex-col">
+    {announcement ? <Announcement {...components.announcement} /> : null}
+    <div class="flex flex-col bg-background bg-background flex-1 min-h-0">
+      {header ? <Header {...components.header} /> : null}
+      <main class="my-auto relative">
+        <slot />
+      </main>
+      {footer ? <Footer {...components.footer} /> : null}
     </div>
+  </div>
 </DocumentLayout>

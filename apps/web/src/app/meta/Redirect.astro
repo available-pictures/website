@@ -3,202 +3,191 @@ const { as: Tag = "body" } = Astro.props;
 ---
 
 <style is:global>
-    /* Register --pt-radius as an animatable length.
-       Without @property the browser does not interpolate var() in keyframes. */
-    @property --pt-radius {
-        syntax: "<length>";
-        inherits: false;
-        initial-value: 0;
-    }
+  /* Register --pt-radius as an animatable length.
+     Without @property the browser does not interpolate var() in keyframes. */
+  @property --pt-radius {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
 
-    @keyframes translate-to {
-        from {
-            filter: blur(0.3rem);
-            opacity: 0;
-        }
-        to {
-            filter: blur(0);
-            opacity: 1;
-        }
+  @keyframes translate-to {
+    from {
+      filter: blur(0.3rem);
+      opacity: 0;
     }
+    to {
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
 
-    /* The main leave animation — WITHOUT opacity.
-       Opacity is fully controlled through WAAPI.
-       border-radius is replaced with --pt-radius, which is substituted into
-       clip-path: inset(... round ...) — this rounds the corners of the
-       VISIBLE (clipped) area instead of a huge element. */
-    @keyframes translate-from {
-        0% {
-            transform: scale(1);
-            filter: contrast(1);
-            --pt-radius: 0rem;
-        }
-        50% {
-            transform: scale(0.9) translateY(10vh);
-            filter: contrast(0.8) blur(0.2rem);
-            --pt-radius: 1rem;
-        }
-        100% {
-            transform: scale(0.9) translateY(10vh);
-            filter: contrast(0.8) blur(0.2rem);
-            --pt-radius: 1rem;
-        }
+  /* The main leave animation — WITHOUT opacity.
+     Opacity is fully controlled through WAAPI.
+     border-radius is replaced with --pt-radius, which is substituted into
+     clip-path: inset(... round ...) — this rounds the corners of the
+     VISIBLE (clipped) area instead of a huge element. */
+  @keyframes translate-from {
+    0% {
+      transform: scale(1);
+      filter: contrast(1);
+      --pt-radius: 0rem;
     }
+    50% {
+      transform: scale(0.9) translateY(10vh);
+      filter: contrast(0.8) blur(0.2rem);
+      --pt-radius: 1rem;
+    }
+    100% {
+      transform: scale(0.9) translateY(10vh);
+      filter: contrast(0.8) blur(0.2rem);
+      --pt-radius: 1rem;
+    }
+  }
 
-    html {
-        background-color: var(--background);
-    }
+  html {
+    background-color: var(--background);
+  }
 
-    ::view-transition-old(root) {
-        animation: none;
-    }
+  ::view-transition-old(root) {
+    animation: none;
+  }
 
-    ::view-transition-new(root) {
-        animation: translate-to 0.4s ease-in forwards;
-    }
+  ::view-transition-new(root) {
+    animation: translate-to 0.4s ease-in forwards;
+  }
 
-    .page-transition {
-        /* Default values — overridden inline from JS */
-        --pt-clip-top: 0px;
-        --pt-clip-bottom: 0px;
-        --pt-radius: 0rem;
-    }
+  .page-transition {
+    /* Default values — overridden inline from JS */
+    --pt-clip-top: 0px;
+    --pt-clip-bottom: 0px;
+    --pt-radius: 0rem;
+  }
 
-    .page-transition.is-leaving {
-        background-color: var(--background);
-        /* inset(... round ...) — rounds the corners of the clipped area.
-           Top/bottom come from variables (JS fills them in for the current
-           scroll position), the radius is animated via keyframes. */
-        clip-path: inset(
-            var(--pt-clip-top) 0 var(--pt-clip-bottom) 0 round var(--pt-radius)
-        );
-        animation: translate-from 2s cubic-bezier(0.075, 0.82, 0.165, 1)
-            forwards;
-        pointer-events: none;
-        will-change: transform, opacity, filter, clip-path;
-        overflow: hidden;
-    }
+  .page-transition.is-leaving {
+    background-color: var(--background);
+    /* inset(... round ...) — rounds the corners of the clipped area.
+         Top/bottom come from variables (JS fills them in for the current
+         scroll position), the radius is animated via keyframes. */
+    clip-path: inset(var(--pt-clip-top) 0 var(--pt-clip-bottom) 0 round var(--pt-radius));
+    animation: translate-from 2s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
+    pointer-events: none;
+    will-change: transform, opacity, filter, clip-path;
+    overflow: hidden;
+  }
 </style>
 
 <Tag class="page-transition" data-page-transition>
-    <slot />
+  <slot />
 </Tag>
 
 <script>
-    const MIN_LEAVE_DURATION = 650;
-    const FADE_DURATION = 400;
-    const PULSE_DOWN = 250;
-    const PULSE_HALF = 750;
+  const MIN_LEAVE_DURATION = 650;
+  const FADE_DURATION = 400;
+  const PULSE_DOWN = 250;
+  const PULSE_HALF = 750;
 
-    let leaving = false;
+  let leaving = false;
+  // @ts-ignore
+  let activeAnims = [];
+
+  const cancelAll = () => {
     // @ts-ignore
-    let activeAnims = [];
+    activeAnims.forEach((a) => a.cancel());
+    activeAnims = [];
+  };
 
-    const cancelAll = () => {
-        // @ts-ignore
-        activeAnims.forEach((a) => a.cancel());
-        activeAnims = [];
-    };
+  document.addEventListener("astro:before-preparation", (event) => {
+    if (leaving) {
+      return;
+    }
+    leaving = true;
 
-    document.addEventListener("astro:before-preparation", (event) => {
-        if (leaving) {
-            return;
-        }
-        leaving = true;
+    const originalLoader = event.loader;
+    const element = document.querySelector("[data-page-transition]");
 
-        const originalLoader = event.loader;
-        const element = document.querySelector("[data-page-transition]");
+    if (!(element instanceof HTMLElement)) {
+      return;
+    }
 
-        if (!(element instanceof HTMLElement)) {
-            return;
-        }
+    // Clip everything above and below the current viewport.
+    // The values go into CSS variables — clip-path consumes them.
+    const rect = element.getBoundingClientRect();
+    const clipTop = Math.max(0, -rect.top);
+    const clipBottom = Math.max(0, rect.bottom - window.innerHeight);
 
-        // Clip everything above and below the current viewport.
-        // The values go into CSS variables — clip-path consumes them.
-        const rect = element.getBoundingClientRect();
-        const clipTop = Math.max(0, -rect.top);
-        const clipBottom = Math.max(0, rect.bottom - window.innerHeight);
+    element.style.setProperty("--pt-clip-top", `${clipTop}px`);
+    element.style.setProperty("--pt-clip-bottom", `${clipBottom}px`);
+    // The transform origin — the center of the visible (unclipped) area.
+    element.style.transformOrigin = `50% ${clipTop + (rect.height - clipTop - clipBottom) / 2}px`;
 
-        element.style.setProperty("--pt-clip-top", `${clipTop}px`);
-        element.style.setProperty("--pt-clip-bottom", `${clipBottom}px`);
-        // The transform origin — the center of the visible (unclipped) area.
-        element.style.transformOrigin = `50% ${
-            clipTop + (rect.height - clipTop - clipBottom) / 2
-        }px`;
+    // 1. The main animation (scale/blur + growing --pt-radius).
+    element.classList.add("is-leaving");
 
-        // 1. The main animation (scale/blur + growing --pt-radius).
-        element.classList.add("is-leaving");
-
-        // 2. Quickly bring 1 → 0.5, then an infinite pulsation.
-        const intro = element.animate([{ opacity: 1 }, { opacity: 0.5 }], {
-            duration: PULSE_DOWN,
-            fill: "forwards",
-            easing: "ease-out",
-        });
-        activeAnims.push(intro);
-
-        intro.finished
-            .then(() => {
-                if (!leaving) {
-                    return;
-                }
-                const pulse = element.animate(
-                    [
-                        { opacity: 0.5, filter: "contrast(0.8) blur(0.15rem)" },
-                        { opacity: 0.5, filter: "contrast(0.75) blur(0.3rem)" },
-                    ],
-                    {
-                        duration: PULSE_HALF,
-                        direction: "alternate",
-                        iterations: Infinity,
-                        easing: "ease-in-out",
-                    },
-                );
-                activeAnims.push(pulse);
-            })
-            .catch(() => {});
-
-        // 3. Minimum duration of the main animation.
-        const minWait = new Promise((resolve) =>
-            setTimeout(resolve, MIN_LEAVE_DURATION),
-        );
-
-        // 4. The swap waits for the load + the minimum, then fades out smoothly.
-        event.loader = async () => {
-            await Promise.all([originalLoader(), minWait]);
-
-            const current =
-                parseFloat(getComputedStyle(element).opacity) || 0.5;
-            cancelAll();
-
-            const fade = element.animate(
-                [{ opacity: current }, { opacity: 0 }],
-                {
-                    duration: FADE_DURATION,
-                    fill: "forwards",
-                    easing: "ease-in",
-                },
-            );
-            activeAnims.push(fade);
-
-            await fade.finished;
-        };
+    // 2. Quickly bring 1 → 0.5, then an infinite pulsation.
+    const intro = element.animate([{ opacity: 1 }, { opacity: 0.5 }], {
+      duration: PULSE_DOWN,
+      fill: "forwards",
+      easing: "ease-out",
     });
+    activeAnims.push(intro);
 
-    const cleanup = () => {
-        const element = document.querySelector("[data-page-transition]");
-
-        if (element instanceof HTMLElement) {
-            element.classList.remove("is-leaving");
-            element.style.removeProperty("--pt-clip-top");
-            element.style.removeProperty("--pt-clip-bottom");
-            element.style.transformOrigin = "";
+    intro.finished
+      .then(() => {
+        if (!leaving) {
+          return;
         }
+        const pulse = element.animate(
+          [
+            { opacity: 0.5, filter: "contrast(0.8) blur(0.15rem)" },
+            { opacity: 0.5, filter: "contrast(0.75) blur(0.3rem)" },
+          ],
+          {
+            duration: PULSE_HALF,
+            direction: "alternate",
+            iterations: Infinity,
+            easing: "ease-in-out",
+          },
+        );
+        activeAnims.push(pulse);
+      })
+      .catch(() => {});
 
-        cancelAll();
-        leaving = false;
+    // 3. Minimum duration of the main animation.
+    const minWait = new Promise((resolve) => setTimeout(resolve, MIN_LEAVE_DURATION));
+
+    // 4. The swap waits for the load + the minimum, then fades out smoothly.
+    event.loader = async () => {
+      await Promise.all([originalLoader(), minWait]);
+
+      const current = parseFloat(getComputedStyle(element).opacity) || 0.5;
+      cancelAll();
+
+      const fade = element.animate([{ opacity: current }, { opacity: 0 }], {
+        duration: FADE_DURATION,
+        fill: "forwards",
+        easing: "ease-in",
+      });
+      activeAnims.push(fade);
+
+      await fade.finished;
     };
+  });
 
-    document.addEventListener("astro:after-swap", cleanup);
-    document.addEventListener("astro:page-load", cleanup);
+  const cleanup = () => {
+    const element = document.querySelector("[data-page-transition]");
+
+    if (element instanceof HTMLElement) {
+      element.classList.remove("is-leaving");
+      element.style.removeProperty("--pt-clip-top");
+      element.style.removeProperty("--pt-clip-bottom");
+      element.style.transformOrigin = "";
+    }
+
+    cancelAll();
+    leaving = false;
+  };
+
+  document.addEventListener("astro:after-swap", cleanup);
+  document.addEventListener("astro:page-load", cleanup);
 </script>

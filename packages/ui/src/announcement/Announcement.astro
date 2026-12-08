@@ -5,18 +5,12 @@
  * @see {@link https://designsystem.digital.gov/components/alert/}
  */
 
-import {
-  AlertDescription,
-  AlertTitle,
-  type Alert,
-} from "@available-pictures/ui/alert";
+import { AlertDescription, AlertTitle, type Alert } from "@available-pictures/ui/alert";
 import { Button } from "@available-pictures/ui/button";
 import { cn } from "@available-pictures/ui/lib/utils";
+
 import { Polymorphic } from "../polymorphic";
-import {
-  AnnouncementIcon,
-  type AnnouncementIconVariant,
-} from "./AnnouncementIcon";
+import { AnnouncementIcon, type AnnouncementIconVariant } from "./AnnouncementIcon";
 
 interface Props {
   data?: {
@@ -76,10 +70,7 @@ const announcementDescription = "announcement-alert-helper";
           compact && "2xl:container",
         )}
       >
-        <AnnouncementIcon
-          variant={announcement.icon}
-          style={announcement.style?.icon}
-        />
+        <AnnouncementIcon variant={announcement.icon} style={announcement.style?.icon} />
         {announcement.title ? (
           <AlertTitle
             id="announcement-alert-title"
@@ -92,13 +83,7 @@ const announcementDescription = "announcement-alert-helper";
         {announcement.actions?.length ? (
           <div class="flex flex-row h-fit gap-1 col-start-3 row-start-1 row-span-2 mt-0">
             {announcement.actions.map((action) => (
-              <Polymorphic
-                as="a"
-                to={Button}
-                size="xs"
-                href={action.url}
-                variant={action.variant}
-              >
+              <Polymorphic as="a" to={Button} size="xs" href={action.url} variant={action.variant}>
                 {action.label}
               </Polymorphic>
             ))}

@@ -1,29 +1,31 @@
 ---
 interface Props {
-    features?: {
-        opensource?: boolean;
-        theme?: boolean;
-        language?: boolean;
-    };
+  features?: {
+    opensource?: boolean;
+    theme?: boolean;
+    language?: boolean;
+  };
 }
 
-import { OpenSource, OpenSourceButton } from "@/entities/opensource";
-import { ThemeSelector } from "@/features/theme";
-import { LanguageSelector } from "@/features/language";
-import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import Header from "@packages/ui/header";
+
+import { OpenSource, OpenSourceButton } from "@/entities/opensource";
+import { LanguageSelector } from "@/features/language";
+import { ThemeSelector } from "@/features/theme";
+
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
 const DEFAULT_FEATURES = { opensource: true, theme: true, language: true };
 
 const features = {
-    ...DEFAULT_FEATURES,
-    ...Astro.props.features,
+  ...DEFAULT_FEATURES,
+  ...Astro.props.features,
 };
 
 const components = [
-    features?.opensource && OpenSource.has ? OpenSourceButton : null,
-    features?.theme ? ThemeSelector : null,
-    features?.language ? LanguageSelector : null,
+  features?.opensource && (await OpenSource.current).has ? OpenSourceButton : null,
+  features?.theme ? ThemeSelector : null,
+  features?.language ? LanguageSelector : null,
 ].filter(Boolean) as AstroComponentFactory[];
 ---
 
