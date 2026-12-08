@@ -16,9 +16,10 @@ npm run build --workspace @available-pictures/web
 
 The standalone Node server entry point is `apps/web/dist/server/entry.mjs`. Deploy the
 generated `apps/web/dist/` output and run the server with Node 26 or newer. The build
-includes the runtime `config/` directory when filesystem-backed configuration is enabled.
-Set `PORT` and, if the configuration directory is elsewhere, `PUBLIC_APP_PATH` in the
-deployment environment.
+includes the runtime `config/` directory when filesystem-backed configuration is enabled
+and copies the required `@takumi-rs` runtime package into `dist/node_modules/`. Set `PORT`
+and, if the configuration directory is elsewhere, `PUBLIC_APP_PATH` in the deployment
+environment.
 
 `BUILD_APP_USE_FS` selects filesystem-backed configuration (`true`, the default) or
 configuration bundled at build time (`false`). Use `false` when the deployment cannot

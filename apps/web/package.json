@@ -18,6 +18,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node ./scripts/copy-runtime-dependencies.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",

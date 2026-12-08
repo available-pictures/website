@@ -18,9 +18,7 @@ ARG BUILD_APP_USE_LLM=true
 ENV BUILD_APP_USE_FS=${BUILD_APP_USE_FS} \
     BUILD_APP_USE_LLM=${BUILD_APP_USE_LLM}
 
-# https://github.com/npm/cli/issues/4828
-RUN rm -rf node_modules package-lock.json
-RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm install
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm ci
 RUN npm run build --workspace @available-pictures/web
 
 # ---------- RUNTIME: minimal start image ----------
@@ -35,7 +33,6 @@ WORKDIR /app
 WORKDIR /app/apps/web
 
 COPY --from=builder --chown=node:node /workspace/apps/web/dist ./dist
-COPY --from=builder --chown=node:node /workspace/node_modules/@takumi-rs ./dist/node_modules/@takumi-rs
 
 RUN mkdir -p .astro && chown node:node .astro
 
