@@ -2,15 +2,16 @@ import { OpenSource } from "@/entities/opensource/@x/route";
 import { Debug } from "@/shared/debug";
 
 import type { Route } from "./routes.model";
+import type { OpenSourceInfo } from "@/entities/opensource/@x/route";
 
-export default function create(): Route[] {
+export default function create({ openSource }: { openSource?: OpenSourceInfo } = {}): Route[] {
   const information: Route[] = [];
 
-  if (OpenSource.has) {
+  if (openSource?.has) {
     information.push({
-      path: OpenSource.url,
-      title: OpenSource.title,
-      description: OpenSource.description,
+      path: openSource.url,
+      title: openSource.title,
+      description: openSource.description,
     });
   }
 
@@ -26,4 +27,8 @@ export default function create(): Route[] {
   }
 
   return information;
+}
+
+export async function updateInformationRoutes(): Promise<Route[]> {
+  return create({ openSource: await OpenSource.current });
 }

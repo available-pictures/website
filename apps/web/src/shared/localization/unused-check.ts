@@ -1,11 +1,11 @@
-import { createLogger } from "@packages/development/backend";
+import { createBackendLogger } from "@/shared/lib/logger.backend";
 
 import { LANGUAGES } from "./localization.constants";
 
 import type { Resources } from "./resources";
 import type i18next from "@packages/localization/shared";
 
-const UNUSED_CHECK_LOGGER = createLogger();
+const UNUSED_CHECK_LOGGER = createBackendLogger("i18n", "unused");
 
 export function withUnusedCheck<T extends Resources>(
   i18n: typeof i18next,

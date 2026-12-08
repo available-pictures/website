@@ -23,20 +23,6 @@ RUN rm -rf node_modules package-lock.json
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm install
 RUN npm run build --workspace @available-pictures/web
 
-# ---------- DEPS: runtime dependencies separate image ----------
-FROM node:${NODE_VERSION} AS deps
-
-WORKDIR /workspace
-
-RUN npm install --global 'npm@^12.0.0'
-
-COPY . .
-
-# https://github.com/npm/cli/issues/4828
-RUN rm -rf node_modules apps/web/node_modules package-lock.json
-RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true \
-    npm install --omit=dev --workspace=apps/web --include-workspace-root=false
-
 # ---------- RUNTIME: minimal start image ----------
 FROM node:${NODE_VERSION} AS runner
 
@@ -46,13 +32,10 @@ ENV HOST=0.0.0.0 \
 
 WORKDIR /app
 
-COPY --from=deps /workspace/node_modules ./node_modules
-COPY --from=deps /workspace/apps/web/node_modules ./apps/web/node_modules
-COPY --from=builder /workspace/packages ./packages
-COPY --from=builder /workspace/apps/web/package.json ./apps/web/package.json
-COPY --from=builder /workspace/apps/web/dist ./apps/web/dist
-
 WORKDIR /app/apps/web
+
+COPY --from=builder --chown=node:node /workspace/apps/web/dist ./dist
+COPY --from=builder --chown=node:node /workspace/node_modules/@takumi-rs ./dist/node_modules/@takumi-rs
 
 RUN mkdir -p .astro && chown node:node .astro
 

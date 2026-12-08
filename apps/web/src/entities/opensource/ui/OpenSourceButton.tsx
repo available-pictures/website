@@ -5,38 +5,37 @@ import { useTranslation, withLocale, type PropsWithLocale } from "@packages/loca
 
 import { GitHub } from "@/shared/ui/icons";
 
-import { OpenSource } from "../lib";
+import type { OpenSourceInfo } from "../lib";
 
 interface OpenSourceButtonProps
   extends
     PropsWithLocale<
       Pick<React.ComponentProps<typeof Button>, "disabled" | "loading" | "size" | "variant">
     >,
+    Pick<OpenSourceInfo, "description" | "url">,
     React.AnchorHTMLAttributes<HTMLAnchorElement> {}
 
 function OpenSourceButtonProto({
   lng,
   resources: _resources,
+  description,
   disabled,
   loading,
   size = "icon",
   variant = "ghost",
+  url,
   ...props
 }: OpenSourceButtonProps) {
   const { t } = useTranslation("navigation", { lng });
 
-  if (!OpenSource.has) {
-    throw new Error("OpenSource object does not contains information.");
-  }
-
   return (
     <Button
-      aria-label={t(OpenSource.description)}
+      aria-label={t(description)}
       variant={variant}
       disabled={disabled}
       size={size}
       loading={loading}
-      render={<a href={OpenSource.url} {...props} />}
+      render={<a href={url} {...props} />}
     >
       <GitHub />
     </Button>

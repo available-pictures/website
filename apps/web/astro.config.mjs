@@ -95,6 +95,9 @@ export default defineConfig({
 
   vite: {
     plugins,
+    ssr: {
+      noExternal: import.meta.env.PROD,
+    },
   },
 
   logger: {

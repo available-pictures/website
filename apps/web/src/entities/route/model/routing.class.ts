@@ -1,21 +1,25 @@
 import { CONFIG_MAIN_FILE, ConfigBus, ConfigChangedEvent } from "@/shared/config";
 
 import { CATEGORIES, type CategoryValue } from "./category.constants";
-import createInformationRoutes from "./information.routes";
+import createInformationRoutes, { updateInformationRoutes } from "./information.routes";
 import createPrimaryRoutes from "./primary.routes";
 import createProjectsRoutes from "./projects.routes";
 
 import type { Route, Routes } from "./routes.model";
 
 type RouteSetter = Record<CategoryValue, () => Route[]>;
+type RouteUpdater = () => Route[] | Promise<Route[]>;
+type RouteUpdaters = Partial<Record<CategoryValue, RouteUpdater>>;
 
 class RoutingClass {
   #routes: Routes;
   #system: Routes;
+  #updaters: RouteUpdaters;
 
-  constructor(setters: Partial<RouteSetter>, system: Routes = {}) {
+  constructor(setters: Partial<RouteSetter>, updaters: RouteUpdaters, system: Routes = {}) {
     this.#routes = {};
     this.#system = system;
+    this.#updaters = updaters;
 
     for (const category of Object.keys(setters)) {
       this.set(category as CategoryValue, (setters as RouteSetter)[category as CategoryValue]());
@@ -88,12 +92,27 @@ class RoutingClass {
 
     this.#routes[category] = routes;
   }
+
+  public async update(): Promise<void> {
+    for (const category of Object.keys(this.#updaters) as CategoryValue[]) {
+      const update = this.#updaters[category];
+
+      if (update) {
+        this.set(category, await update());
+      }
+    }
+  }
 }
 
-const Routing = new RoutingClass({
-  [CATEGORIES.PRIMARY]: createPrimaryRoutes,
-  [CATEGORIES.PROJECTS]: createProjectsRoutes,
-  [CATEGORIES.INFORMATION]: createInformationRoutes,
-});
+const Routing = new RoutingClass(
+  {
+    [CATEGORIES.PRIMARY]: createPrimaryRoutes,
+    [CATEGORIES.PROJECTS]: createProjectsRoutes,
+    [CATEGORIES.INFORMATION]: createInformationRoutes,
+  },
+  {
+    [CATEGORIES.INFORMATION]: updateInformationRoutes,
+  },
+);
 
 export default Routing;
