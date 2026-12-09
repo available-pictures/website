@@ -1,53 +1,59 @@
 # @available-pictures/error
 
-## Getting started
+Static error pages for nginx.
 
-See [README.md](../../README.md)
+The pages support HTTP status codes 400–404 and 500–504.
 
 ## Development
 
-Build from the repository root:
+> See [README.md](../../README.md)
+
+### Start
+
+```sh
+npm ci
+npm start --workspace @available-pictures/error
+```
+
+### Build and try pre-production locally
 
 ```sh
 npm run build --workspace @available-pictures/error
+npm run preview --workspace @available-pictures/error
 ```
 
-Copy the contents of `apps/error/dist` to a directory readable by nginx.
-The HTML files are static, in English, and contain their own styles.
-They do not depend on the web application, JavaScript, fonts, or other assets.
-They follow the visitor's system color scheme.
+> The built files are in `/dist`.
 
-The build also copies the shared favicons from `public/` into `dist/`. The HTML
-does not reference them; configure publicly accessible URLs if they are needed.
-On Windows, Git must check out symbolic links as links (`core.symlinks=true`).
+### Environment variables
 
-The internal redirects preserve the original error status; do not use `=200` in
-`error_page`. `50x.html` is also available as a generic server-error fallback.
-Adapt the directory and error codes to the deployment and check the configuration
-with `nginx -t` before reloading nginx.
+Copy `.env.example` to `.env` and adjust the values:
 
-Nginx-generated errors use these pages without the Node server. Proxied application
-responses retain the web application's own localized error pages by default.
-Enabling `proxy_intercept_errors on` for a proxy location instead replaces matching
-upstream error responses with the nginx pages; use it only when that is intended.
+| Variable | Default | Description |
+| -------- | ------- | ----------- |
+| `PORT`   | `30150` | Server port |
 
-## SSI Variables
+`PORT` must be set when running the server.
 
-The SSI variables let this static page use deployment-specific text and metadata.
-The configured title and description apply to every error page; omit their `set`
-directives to use the page-specific defaults. Set `error_meta_name` and
-`error_meta_value` to choose the metadata name and value (the example reports the
-nginx version).
+## Production
 
-```
+### Run via Docker
+
+See [README.md](../../README.md#run-via-docker)
+
+### Run via Nginx
+
+- Copy built `/dist` at your system with installed Nginx
+- Copy default [nginx.conf](./nginx.conf) at `/etc/nginx/sites-enabled/www.example.com` (or any other file with your server configuration).
+- Optionally, change `server_name`, `root` parameters, add `ssl_certificate` and etc.
+  - See https://nginx.org/en/docs/
+- Run `nginx -t` for check `nginx.conf`
+- Restart Nginx service by `service nginx restart` (or other method on your system)
+
+## SSI variables
+
+Nginx can provide additional page information through SSI variables:
+
+```html
 <!--# echo var='error_page_meta' encoding='none' -->
 <!--# echo var='error_page_additional_information' -->
 ```
-
-## Docker
-
-The root `docker-compose.yml` builds this app as the `error` service using the
-[`Dockerfile`](./Dockerfile) and [`nginx.conf`](./nginx.conf). It serves the static
-pages through unprivileged nginx with SSI enabled and preserves the original error
-status. See the repository [Docker instructions](../../README.md#run-the-applications-with-docker-compose)
-for registry authentication and startup commands.
