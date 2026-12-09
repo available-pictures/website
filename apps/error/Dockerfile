@@ -10,6 +10,8 @@ RUN npm install --global 'npm@^12.0.0'
 
 COPY . .
 
+ARG BUILD_APP_HASH
+
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm ci
 
 RUN npm run build --workspace @available-pictures/error

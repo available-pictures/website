@@ -206,6 +206,7 @@ jobs:
           push: true
           build-args: |
             NODE_VERSION=${{ inputs.node_version || '26-alpine' }}
+            BUILD_APP_HASH=$(git rev-parse --short HEAD)
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
           secret-files: |

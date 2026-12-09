@@ -1,6 +1,7 @@
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { createLogger } from "@packages/development/backend";
+import { generateFullVersion } from "@packages/development/version";
 import llm from "@packages/llm";
 import tailwindAutoSource from "@packages/vite-tailwind-auto-source";
 import tailwindcss from "@tailwindcss/vite";
@@ -10,6 +11,7 @@ import { loadEnv, normalizePath } from "vite";
 import arraybuffer from "vite-plugin-arraybuffer";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
+import rootPkg from "../../package.json" with { type: "json" };
 import pkg from "./package.json" with { type: "json" };
 
 const configurable = loadEnv(import.meta.env.MODE, process.cwd(), "");
@@ -77,7 +79,7 @@ const integrations = [
 
 const logger = createLogger("info", { prefix: `[${pkg.name}]` });
 
-logger.info(`Start with version ${pkg.version}`);
+logger.info(generateFullVersion(pkg.version, rootPkg.codename, process.env.BUILD_APP_HASH));
 
 if (import.meta.env.DEV) {
   logger.info("Development mode enabled.");
@@ -96,7 +98,7 @@ export default defineConfig({
   vite: {
     plugins,
     ssr: {
-      noExternal: import.meta.env.PROD,
+      noExternal: import.meta.env.PROD || undefined,
     },
   },
 

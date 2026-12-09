@@ -8,6 +8,7 @@
       "@/*": ["./src/*"],
       "@root/*": ["./*"],
       "@packages/*": ["../../packages/*/src"],
+      "@packages/development/*": ["../../packages/development/src/*"],
       "@packages/layouts/*": ["../../packages/layouts/src/*"],
       "@packages/ui/*": ["../../packages/ui/src/*"],
       "@packages/vite-tailwind-auto-source/*": ["../../packages/vite-tailwind-auto-source/src/*"],
