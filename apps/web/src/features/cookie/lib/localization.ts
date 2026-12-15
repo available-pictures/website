@@ -65,9 +65,10 @@ function alternateLanguage(
 
   url.pathname = url.pathname
     .replace(new RegExp(`/${resolvedPathLanguage}/?$`), "/")
-    .replace(/\/+/g, "/");
+    .replace(/\/+/g, "/")
+    .replace(/(.+)\/$/, "$1");
 
-  return context.rewrite(url);
+  return context.redirect(String(url), 301);
 }
 
 export default defineMiddleware(async (context, next) => {
