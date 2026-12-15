@@ -20,10 +20,10 @@ const hasJapanese = Astro.locals.localization.variant === "japanese";
 ) : null}
 {hasArabic ? <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin /> : null}
 {hasChinese ? (
-  <link rel="stylesheet" href={chineseCss} media="print" onload="this.media='all'" crossorigin />
+  <link rel="stylesheet" href={chineseCss} media="print" onload="this.media = 'all'" crossorigin />
 ) : null}
 {hasJapanese ? (
-  <link rel="stylesheet" href={japaneseCss} media="print" onload="this.media='all'" crossorigin />
+  <link rel="stylesheet" href={japaneseCss} media="print" onload="this.media = 'all'" crossorigin />
 ) : null}
 <link rel="stylesheet" href={geistCss} crossorigin />
 <!-- End Fonts -->
