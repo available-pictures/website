@@ -6,7 +6,7 @@
   "type": "module",
   "dependencies": {
     "@available-pictures/ui": "^0.2",
-    "lucide-react": "^1.85",
+    "lucide-react": "^1.92",
     "rooks": "^9"
   },
   "peerDependencies": {

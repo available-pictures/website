@@ -1,6 +1,6 @@
 {
   "name": "@available-pictures/web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "The website of an organization that develops software. Here, you can explore digital tools and applications designed to inspire new ideas.",
   "homepage": "https://github.com/available-pictures",
@@ -44,14 +44,14 @@
     "@img/sharp-wasm32": "^0.35",
     "@takumi-rs/core": "^2",
     "astro": "^7",
-    "lucide-react": "^1.85",
+    "lucide-react": "^1.92",
     "pathe": "^2",
     "picocolors": "^1",
     "react": "^19",
     "react-device-detect": "^2",
     "react-dom": "^19",
     "rooks": "^9",
-    "satori": "^0.64"
+    "satori": "^0.65"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9",

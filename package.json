@@ -1,6 +1,6 @@
 {
   "name": "@available-pictures/website",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "The monorepo of an organization that develops software.",
   "license": "MIT",
@@ -26,8 +26,8 @@
     "@available-pictures/oxlint-plugin-config": "^1",
     "@available-pictures/typescript-plugin-config": "^1",
     "@vitest/coverage-v8": "^5",
-    "oxfmt": "^0.81",
-    "oxlint": "^1.96",
+    "oxfmt": "^0.83",
+    "oxlint": "^1.98",
     "sass-embedded": "^1",
     "turbo": "^2",
     "typescript": "^6",

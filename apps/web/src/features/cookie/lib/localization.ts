@@ -68,7 +68,7 @@ function alternateLanguage(
     .replace(/\/+/g, "/")
     .replace(/(.+)\/$/, "$1");
 
-  return context.redirect(String(url), 301);
+  return context.redirect(String(url), 302);
 }
 
 export default defineMiddleware(async (context, next) => {
