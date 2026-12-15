@@ -68,7 +68,9 @@ function alternateLanguage(
     .replace(/\/+/g, "/")
     .replace(/(.+)\/$/, "$1");
 
-  return context.redirect(String(url), 302);
+  const path = `${url.pathname}${url.search}${url.hash}`;
+
+  return context.redirect(path, 302);
 }
 
 export default defineMiddleware(async (context, next) => {
